@@ -1,0 +1,1321 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Tuana’ya Özel</title>
+
+  <script>
+    if (localStorage.getItem("tuana_auth") !== "1") { location.replace("index.html"); }
+    const who = localStorage.getItem("tuana_user");
+    if (who && who !== "tuana") {
+      document.documentElement.innerHTML = `<head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#090614; color:#fff; font-family:system-ui; text-align:center; padding:22px;">🚫 Çık buradan.<br><br>Burası <b>Tuana Yerli</b>'ye ait.</body>`;
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #080514;
+      --card-bg: rgba(22, 15, 38, 0.58);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text: #fef9ff;
+      --muted: rgba(243, 232, 255, 0.72);
+      --rose: #f472b6;
+      --lavender: #c084fc;
+      --peach: #fb923c;
+      --gold: #fcd34d;
+      --mint: #34d399;
+      --sky: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100svh;
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg-deep);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      position: relative;
+    }
+
+    /* Renkli hareketli aurora arka planı */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.36;
+      animation: driftOrb 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 460px; height: 460px;
+      background: radial-gradient(circle, #9333ea, transparent 70%);
+      top: -120px; left: -100px;
+    }
+
+    .orb-2 {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, #ec4899, transparent 70%);
+      top: 28%; right: -120px;
+      animation-delay: -6s;
+      animation-duration: 22s;
+    }
+
+    .orb-3 {
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, #f59e0b, transparent 70%);
+      bottom: 8%; left: -90px;
+      opacity: 0.2;
+      animation-delay: -11s;
+    }
+
+    .orb-4 {
+      width: 340px; height: 340px;
+      background: radial-gradient(circle, #06b6d4, transparent 70%);
+      bottom: -80px; right: 10%;
+      opacity: 0.22;
+      animation-delay: -4s;
+    }
+
+    @keyframes driftOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(32px, -28px) scale(1.12); }
+    }
+
+    /* Yıldız ve süzülen lilyum yaprağı katmanı */
+    #petalCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Üst Çubuk */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(10, 6, 22, 0.55);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .topbar-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #f5d0fe;
+      letter-spacing: 0.2px;
+    }
+
+    .brand svg {
+      width: 22px;
+      height: 22px;
+      filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.55));
+    }
+
+    .btn-logout {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-logout:hover {
+      background: rgba(244, 114, 182, 0.16);
+      border-color: rgba(244, 114, 182, 0.4);
+      color: #fff;
+    }
+
+    /* Hero Alanı */
+    header {
+      position: relative;
+      z-index: 2;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 46px 18px 26px;
+      text-align: center;
+    }
+
+    .hero-flower-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .lily-sway {
+      width: 44px;
+      height: 44px;
+      filter: drop-shadow(0 6px 16px rgba(244, 114, 182, 0.4));
+      animation: sway 5.5s ease-in-out infinite;
+    }
+
+    .lily-sway.right {
+      transform: scaleX(-1);
+      animation-name: swayRight;
+      animation-delay: -2.2s;
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-5deg) translateY(0); }
+      50% { transform: rotate(6deg) translateY(-4px); }
+    }
+
+    @keyframes swayRight {
+      0%, 100% { transform: scaleX(-1) rotate(-5deg) translateY(0); }
+      50% { transform: scaleX(-1) rotate(6deg) translateY(-4px); }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.18), rgba(244, 114, 182, 0.18));
+      border: 1px solid rgba(244, 114, 182, 0.32);
+      font-size: 13px;
+      font-weight: 500;
+      color: #fae8ff;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(236, 72, 153, 0.14);
+    }
+
+    h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(28px, 6.8vw, 48px);
+      line-height: 1.18;
+      margin: 6px 0 12px;
+      background: linear-gradient(120deg, #ffffff 15%, #fbcfe8 50%, #e9d5ff 78%, #fde68a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    p.lead {
+      margin: 0 auto;
+      max-width: 580px;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: clamp(14px, 3.6vw, 16px);
+    }
+
+    /* Ana Grid */
+    .wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 12px 16px 54px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(12, 1fr);
+    }
+
+    /* Kart Temeli */
+    .card {
+      position: relative;
+      overflow: hidden;
+      grid-column: span 12;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 22px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transform: translateY(16px);
+      opacity: 0;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease, border-color 0.25s ease;
+    }
+
+    .card.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    @media (min-width: 820px) {
+      .card.half { grid-column: span 6; }
+      .card.third { grid-column: span 4; }
+    }
+
+    /* Kart Renk Temaları */
+    .theme-lily {
+      background: linear-gradient(155deg, rgba(244, 114, 182, 0.14), rgba(22, 15, 38, 0.62) 55%);
+      border-color: rgba(244, 114, 182, 0.24);
+    }
+
+    .theme-lavender {
+      background: linear-gradient(155deg, rgba(168, 85, 247, 0.16), rgba(22, 15, 38, 0.62) 55%);
+      border-color: rgba(192, 132, 252, 0.24);
+    }
+
+    .theme-heart {
+      background: linear-gradient(155deg, rgba(251, 113, 133, 0.17), rgba(22, 15, 38, 0.62) 60%);
+      border-color: rgba(251, 113, 133, 0.26);
+    }
+
+    .theme-gallery {
+      background: linear-gradient(155deg, rgba(251, 146, 60, 0.16), rgba(236, 72, 153, 0.12) 40%, rgba(22, 15, 38, 0.64) 75%);
+      border-color: rgba(253, 186, 116, 0.26);
+    }
+
+    .theme-secret {
+      background: linear-gradient(155deg, rgba(52, 211, 153, 0.12), rgba(192, 132, 252, 0.14) 45%, rgba(22, 15, 38, 0.64) 80%);
+      border-color: rgba(167, 243, 208, 0.22);
+    }
+
+    .theme-winter {
+      background: linear-gradient(155deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.12) 45%, rgba(22, 15, 38, 0.64) 80%);
+      border-color: rgba(125, 211, 252, 0.26);
+    }
+
+    /* Kart Köşe Lilyum Süsleri */
+    .corner-lily {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      opacity: 0.22;
+      pointer-events: none;
+      transition: transform 0.5s ease, opacity 0.4s ease;
+    }
+
+    .corner-lily.br {
+      right: -18px;
+      bottom: -18px;
+      transform: rotate(-12deg);
+    }
+
+    .corner-lily.tr {
+      right: -16px;
+      top: -16px;
+      transform: rotate(24deg);
+    }
+
+    .card:hover .corner-lily {
+      opacity: 0.36;
+      transform: rotate(0deg) scale(1.06);
+    }
+
+    /* Kart Başlığı */
+    .title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .title h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      color: #fff;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 500;
+      color: #fae8ff;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      white-space: nowrap;
+    }
+
+    .muted {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14.5px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Günün Mektubu */
+    .type-wrap {
+      position: relative;
+      z-index: 1;
+      min-height: 96px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(8, 5, 18, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 15px;
+      line-height: 1.75;
+      white-space: pre-line;
+      color: #fdf4ff;
+    }
+
+    .type-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 16px;
+      background: var(--rose);
+      margin-left: 3px;
+      vertical-align: middle;
+      animation: blink 0.9s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* Sevgili Sayacı Kutuları */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 6px 0 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .time-box {
+      padding: 12px 6px;
+      border-radius: 16px;
+      background: rgba(8, 5, 18, 0.44);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+
+    .time-val {
+      font-size: clamp(20px, 5vw, 26px);
+      font-weight: 700;
+      background: linear-gradient(135deg, #fff, #f5d0fe);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-lbl {
+      margin-top: 3px;
+      font-size: 11px;
+      color: rgba(243, 232, 255, 0.62);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .date-sub {
+      position: relative;
+      z-index: 1;
+      font-size: 13px;
+      color: rgba(245, 208, 254, 0.72);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Butonlar */
+    .btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn {
+      flex: 1 1 auto;
+      min-height: 44px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.85), rgba(236, 72, 153, 0.85));
+      box-shadow: 0 8px 22px rgba(217, 70, 239, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(236, 72, 153, 0.34);
+      filter: brightness(1.07);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn.rose {
+      background: linear-gradient(135deg, #f43f5e, #ec4899);
+      box-shadow: 0 8px 22px rgba(244, 63, 94, 0.28);
+    }
+
+    .btn.warm {
+      background: linear-gradient(135deg, #f97316, #ec4899);
+      box-shadow: 0 8px 22px rgba(249, 115, 22, 0.26);
+    }
+
+    .btn.mint {
+      background: linear-gradient(135deg, #10b981, #8b5cf6);
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.24);
+    }
+
+    .btn.winter {
+      background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+      box-shadow: 0 8px 22px rgba(14, 165, 233, 0.26);
+    }
+
+    .btn.ghost {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: none;
+      font-weight: 500;
+      color: #f3e8ff;
+    }
+
+    .btn.ghost:hover {
+      background: rgba(255, 255, 255, 0.13);
+      box-shadow: none;
+    }
+
+    .btn.tab-active {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #fff;
+    }
+
+    /* Oyun Alanı */
+    .game-box {
+      margin-top: 14px;
+      padding: 20px 16px;
+      border-radius: 18px;
+      background: rgba(8, 5, 18, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      text-align: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .game-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #fae8ff;
+    }
+
+    .catch-stage {
+      position: relative;
+      height: 130px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(244, 114, 182, 0.28);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .game-heart {
+      font-size: 42px;
+      cursor: pointer;
+      user-select: none;
+      display: inline-block;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 0 14px rgba(244, 114, 182, 0.6));
+    }
+
+    .game-heart:active {
+      transform: scale(0.85);
+    }
+
+    .option-grid {
+      display: grid;
+      gap: 10px;
+      max-width: 380px;
+      margin: 12px auto 0;
+    }
+
+    .option {
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .option:hover {
+      background: rgba(244, 114, 182, 0.14);
+      border-color: rgba(244, 114, 182, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .option.correct {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #d1fae5;
+    }
+
+    .option.wrong {
+      background: rgba(251, 113, 133, 0.18);
+      border-color: rgba(251, 113, 133, 0.55);
+      color: #ffe4e6;
+    }
+
+    .game-result {
+      margin-top: 12px;
+      min-height: 22px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fbcfe8;
+    }
+
+    /* Alt Çiçekli İmza */
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 6px 16px 38px;
+      color: rgba(243, 232, 255, 0.5);
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    footer svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Tıklayınca Uçan Kalp */
+    .click-heart {
+      position: fixed;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      z-index: 50;
+      font-size: 16px;
+      transform: translate(-50%, -50%);
+      animation: floatHeart 1.15s ease-out forwards;
+      filter: drop-shadow(0 0 6px rgba(244, 114, 182, 0.6));
+    }
+
+    @keyframes floatHeart {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.7) rotate(-10deg); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), -130px) scale(1.25) rotate(14deg); }
+    }
+
+    /* Gizli Mesaj Modalı */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(6, 3, 15, 0.72);
+      backdrop-filter: blur(10px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: min(370px, 100%);
+      padding: 28px 24px 22px;
+      border-radius: 26px;
+      text-align: center;
+      background: linear-gradient(160deg, rgba(44, 20, 62, 0.94), rgba(18, 11, 34, 0.96));
+      border: 1px solid rgba(244, 114, 182, 0.38);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(236, 72, 153, 0.22);
+      transform: scale(0.92) translateY(10px);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-lily {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 10px;
+      filter: drop-shadow(0 0 18px rgba(244, 114, 182, 0.55));
+      animation: sway 4s ease-in-out infinite;
+    }
+
+    .modal-card h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 23px;
+      margin-bottom: 10px;
+      background: linear-gradient(120deg, #fff, #fbcfe8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .modal-card p {
+      color: #f5d0fe;
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    /* Toast Bildirimi */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 70;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: rgba(24, 14, 44, 0.92);
+      border: 1px solid rgba(244, 114, 182, 0.4);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Yeniden Kullanılabilir Özel Lilyum (Lily) SVG Şablonu -->
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <linearGradient id="lilyPetal" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="48%" stop-color="#fbcfe8" />
+        <stop offset="100%" stop-color="#ec4899" />
+      </linearGradient>
+      <linearGradient id="lilyPetalLight" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff5f9" />
+        <stop offset="55%" stop-color="#f5d0fe" />
+        <stop offset="100%" stop-color="#c084fc" />
+      </linearGradient>
+      <linearGradient id="lilyLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#34d399" />
+        <stop offset="100%" stop-color="#065f46" />
+      </linearGradient>
+
+      <symbol id="lily-flower" viewBox="0 0 120 120">
+        <!-- Yapraklar -->
+        <path d="M60 64 C32 76, 18 96, 14 112 C34 106, 52 90, 60 68 Z" fill="url(#lilyLeaf)" opacity="0.88"/>
+        <path d="M60 64 C88 76, 102 96, 106 112 C86 106, 68 90, 60 68 Z" fill="url(#lilyLeaf)" opacity="0.78"/>
+        <!-- Arka 3 Taç Yaprak -->
+        <path d="M60 58 C46 38, 44 16, 60 6 C76 16, 74 38, 60 58 Z" fill="url(#lilyPetalLight)" transform="rotate(30 60 58)"/>
+        <path d="M60 58 C46 38, 44 16, 60 6 C76 16, 74 38, 60 58 Z" fill="url(#lilyPetalLight)" transform="rotate(150 60 58)"/>
+        <path d="M60 58 C46 38, 44 16, 60 6 C76 16, 74 38, 60 58 Z" fill="url(#lilyPetalLight)" transform="rotate(270 60 58)"/>
+        <!-- Ön 3 Taç Yaprak -->
+        <path d="M60 58 C43 38, 42 15, 60 5 C78 15, 77 38, 60 58 Z" fill="url(#lilyPetal)" transform="rotate(-30 60 58)"/>
+        <path d="M60 58 C43 38, 42 15, 60 5 C78 15, 77 38, 60 58 Z" fill="url(#lilyPetal)" transform="rotate(90 60 58)"/>
+        <path d="M60 58 C43 38, 42 15, 60 5 C78 15, 77 38, 60 58 Z" fill="url(#lilyPetal)" transform="rotate(210 60 58)"/>
+        <!-- Taç Yaprak Orta Çizgileri -->
+        <circle cx="60" cy="58" r="7" fill="#fdf2f8" opacity="0.9"/>
+        <circle cx="60" cy="58" r="3.5" fill="#fde047"/>
+        <!-- Altın Poleni ve İnce Sapçıklar -->
+        <g stroke="#fef08a" stroke-width="1.4" stroke-linecap="round">
+          <line x1="60" y1="58" x2="50" y2="42"/>
+          <line x1="60" y1="58" x2="70" y2="42"/>
+          <line x1="60" y1="58" x2="45" y2="62"/>
+          <line x1="60" y1="58" x2="75" y2="62"/>
+          <line x1="60" y1="58" x2="60" y2="74"/>
+        </g>
+        <g fill="#f59e0b">
+          <ellipse cx="49" cy="41" rx="2.6" ry="1.4" transform="rotate(-35 49 41)"/>
+          <ellipse cx="71" cy="41" rx="2.6" ry="1.4" transform="rotate(35 71 41)"/>
+          <ellipse cx="44" cy="62" rx="2.6" ry="1.4" transform="rotate(15 44 62)"/>
+          <ellipse cx="76" cy="62" rx="2.6" ry="1.4" transform="rotate(-15 76 62)"/>
+          <ellipse cx="60" cy="75" rx="2.6" ry="1.4"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Arka Plan Efektleri -->
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+  <canvas id="petalCanvas" aria-hidden="true"></canvas>
+
+  <!-- Üst Menü -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg viewBox="0 0 120 120"><use href="#lily-flower"/></svg>
+        <span>Tuana’ya Özel Bahçe</span>
+      </div>
+      <button class="btn-logout" id="logout">Çıkış</button>
+    </div>
+  </div>
+
+  <!-- Başlık Alanı -->
+  <header>
+    <div class="hero-flower-row">
+      <svg class="lily-sway" viewBox="0 0 120 120" aria-hidden="true"><use href="#lily-flower"/></svg>
+      <div class="badge">💜 Tuana’ya Özel • 🖤 Mert’ten</div>
+      <svg class="lily-sway right" viewBox="0 0 120 120" aria-hidden="true"><use href="#lily-flower"/></svg>
+    </div>
+    <h1>“Tekrar” bazen en güzel kelime.</h1>
+    <p class="lead">Bu sayfa, birlikte olduğumuz günlerin ve sana olan sevgimin küçük bir hatırlatıcısı.</p>
+  </header>
+
+  <!-- Kartlar -->
+  <main class="wrap">
+    <section class="grid">
+
+      <!-- Günün Mektubu (Her gün otomatik değişir) -->
+      <div class="card half theme-lily" id="card1">
+        <svg class="corner-lily br" viewBox="0 0 120 120" aria-hidden="true"><use href="#lily-flower"/></svg>
+        <div class="title">
+          <h2>Günün Mektubu</h2>
+          <span class="pill" id="noteBadge">🌸 Günün Notu</span>
+        </div>
+        <div class="type-wrap"><span id="typeBox"></span><span class="type-cursor" aria-hidden="true"></span></div>
+        <div class="btns">
+          <button class="btn" id="replay">Yeniden Yaz</button>
+          <button class="btn ghost" id="nextNote">Başka Not ✨</button>
+          <button class="btn ghost" id="copy">Kopyala</button>
+        </div>
+      </div>
+
+      <!-- Sevgili Sayacı -->
+      <div class="card half theme-lavender" id="card2">
+        <svg class="corner-lily tr" viewBox="0 0 120 120" aria-hidden="true"><use href="#lily-flower"/></svg>
+        <div class="title">
+          <h2>Sevgili Sayacı</h2>
+          <span class="pill">⏳ Bizim Zamanımız</span>
+        </div>
+        <div class="counter-grid" aria-live="polite">
+          <div class="time-box">
+            <div class="time-val" id="cDays">0</div>
+            <div class="time-lbl">Gün</div>
+          </div>
+          <div class="time-box">
+            <div class="time-val" id="cHours">00</div>
+            <div class="time-lbl">Saat</div>
+          </div>
+          <div class="time-box">
+            <div class="time-val" id="cMins">00</div>
+            <div class="time-lbl">Dakika</div>
+          </div>
+          <div class="time-box">
+            <div class="time-val" id="cSecs">00</div>
+            <div class="time-lbl">Saniye</div>
+          </div>
+        </div>
+        <div class="date-sub" id="dateLabel"></div>
+      </div>
+
+      <!-- Kalp Ritmi -->
+      <div class="card third theme-heart" id="cardHeart">
+        <div class="title">
+          <h2>Kalp Ritmi</h2>
+          <span class="pill">❤️</span>
+        </div>
+        <p class="muted">Yanındayken kalbim hep böyle atıyor.</p>
+        <div class="btns">
+          <button class="btn rose" onclick="location.href='kalp.html'">Dokun</button>
+        </div>
+      </div>
+
+      <!-- Anılarımız -->
+      <div class="card third theme-gallery" id="cardGallery">
+        <svg class="corner-lily br" viewBox="0 0 120 120" aria-hidden="true"><use href="#lily-flower"/></svg>
+        <div class="title">
+          <h2>Anılarımız</h2>
+          <span class="pill">📸</span>
+        </div>
+        <p class="muted">Bütün güzel fotoğraflarımız burada saklı.</p>
+        <div class="btns">
+          <button class="btn warm" onclick="location.href='3.html'">Galeriye Git</button>
+        </div>
+      </div>
+
+      <!-- Gizli Buton -->
+      <div class="card third theme-secret" id="card3">
+        <div class="title">
+          <h2>Gizli Buton</h2>
+          <span class="pill">💐</span>
+        </div>
+        <p class="muted">Buna basınca sana özel küçük bir not açılacak.</p>
+        <div class="btns">
+          <button class="btn mint" id="secretBtn">Sürprizi Aç</button>
+        </div>
+      </div>
+
+      <!-- Oyunlar -->
+      <div class="card theme-lavender" id="games">
+        <svg class="corner-lily tr" viewBox="0 0 120 120" aria-hidden="true"><use href="#lily-flower"/></svg>
+        <div class="title">
+          <h2>Mini Oyunlar</h2>
+          <span class="pill">🎮 Keyifli</span>
+        </div>
+        <p class="muted">Sıkılırsan diye buraya birkaç küçük oyun bıraktım.</p>
+        <div class="btns">
+          <button class="btn ghost game-tab" id="btnCatch">💜 Kalbi Yakala</button>
+          <button class="btn ghost game-tab" id="btnSentence">✨ Eksik Cümle</button>
+          <button class="btn ghost game-tab" id="btnJealous">😏 Kıskançlık Testi</button>
+        </div>
+        <div id="gameArea"></div>
+      </div>
+
+      <!-- Mutlu Yıllar -->
+      <div class="card theme-winter" id="card5">
+        <div class="title">
+          <h2>Mutlu Yıllar</h2>
+          <span class="pill">❄️ Yeni Yıl</span>
+        </div>
+        <p class="muted">Yıl Başından sonra Her Şey Çok Güzel Olacak :]</p>
+        <div class="btns">
+          <button class="btn winter" onclick="window.location.href='kar.html'">Yıl Başı Sürprizi</button>
+          <button class="btn ghost" onclick="window.scrollTo({top:0,behavior:'smooth'})">Yukarı Çık ↑</button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#lily-flower"/></svg>
+    <span>Senin için hazırlandı • Tuana ♥ Mert</span>
+    <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#lily-flower"/></svg>
+  </footer>
+
+  <!-- Gizli Mesaj Modalı -->
+  <div class="modal-backdrop" id="secretModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <svg class="modal-lily" viewBox="0 0 120 120" aria-hidden="true"><use href="#lily-flower"/></svg>
+      <h3 id="modalTitle">Sana Küçük Bir Not</h3>
+      <p>Seni çok seviyorum yavrumm 💜</p>
+      <button class="btn rose" id="closeModal" style="width:100%;">Kapat ♥</button>
+    </div>
+  </div>
+
+  <!-- Toast Bildirimi -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // Kartların ekrana gelince yumuşakça açılması
+    const cards = [...document.querySelectorAll('.card')];
+    const io = new IntersectionObserver(entries => {
+      entries.forEach((e, idx) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('show'), idx * 55);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    cards.forEach(c => io.observe(c));
+
+    // Toast bildirimi
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    // Her güne özel romantik sözler (İstediğin kadar yeni satır ekleyebilirsin)
+    const dailyMessages = [
+      `Tuana,\nBen “haklı çıkmayı” değil, “yanında kalmayı” seçiyorum.\nKısa: Özür + emek + devam.`,
+      `Bir lilyum çiçeği kadar zarif, baktıkça içimi ısıtan en güzel detaysın.`,
+      `Gün ne kadar yorucu geçerse geçsin, aklıma sen gelince her şey hafifliyor.`,
+      `Senin gülüşün, benim günümün en güzel haberi. Hep gül olur mu?`,
+      `Bazı insanlar sadece gelir geçer, bazıları ise ev olur. Sen benim evimsin.`,
+      `Yanında susmak bile başka herkesle konuşmaktan daha huzurlu.`,
+      `Her sabah yeniden sevecek bir sebep aramama gerek yok, adın yetiyor.`,
+      `Dünya biraz fazla gürültülü ama senin sesin bütün gürültüyü susturuyor.`,
+      `Ellerini tuttuğumda zaman biraz yavaşlasın istiyorum.`,
+      `Çiçekleri ne kadar sevdiğini biliyorum ama benim bahçemin en güzel çiçeği sensin.`,
+      `Bazen tek bir mesajın bile bütün günümü güzelleştirmeye yetiyor.`,
+      `Sana bakarken içimden hep aynı cümle geçiyor:\n“İyi ki benimlesin.”`,
+      `Kusursuz değiliz ama yan yanayken her şeyin en güzel haliyiz.`,
+      `Gözlerinin içine bakınca bütün endişelerim anlamını yitiriyor.`,
+      `Seninle geçen sıradan bir dakika bile en özel anımdan daha değerli.`,
+      `Aklımdan çıkmadığın bir gün bile yok, kalbimden zaten hiç çıkmadın.`,
+      `Ne zaman zorlansam, yanında olmanın verdiği o sakinliği hatırlıyorum.`,
+      `Bana sadece sevmeyi değil, birini gerçekten önemsemeyi öğrettin.`,
+      `Bir buket lilyum kadar taze, ilk günkü kadar heyecanlı sevgim sana.`,
+      `Gece ne kadar karanlık olursa olsun, sen benim en parlak yıldızımsın.`,
+      `Seni sevmek bu hayatta yaptığım en kolay ve en doğru şey.`,
+      `Birlikte büyüyeceğimiz, güleceğimiz daha çok güzel günümüz var.`,
+      `Adını duyunca bile yüzümde istemsiz bir gülümseme beliriyor.`,
+      `Sana her baktığımda kendimi dünyanın en şanslı insanı gibi hissediyorum.`,
+      `Kalbimin ritmi ne zaman değişse sebebi hep sensin.`,
+      `Yarım kalan her cümlemin en güzel tamamlayıcısısın.`,
+      `Bugün de seni dün olduğundan bir tık daha fazla seviyorum.`,
+      `En sevdiğim şarkı, en güzel manzara, en huzurlu an… Hepsi sende saklı.`,
+      `Sana söz; elini bırakmamak için hep emek vereceğim.`,
+      `Bu sayfayı ne zaman açarsan aç, bil ki şu an bile aklımdasın.\nSeni çok seviyorum.`
+    ];
+
+    // Günün tarihine göre sabit indeks seç (Her gece 00:00'da otomatik değişir)
+    const today = new Date();
+    const daySeed = Math.floor(new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime() / 86400000);
+    const todayIndex = Math.abs(daySeed) % dailyMessages.length;
+    let currentIndex = todayIndex;
+
+    const typeBox = document.getElementById('typeBox');
+    const noteBadge = document.getElementById('noteBadge');
+    let typeTimer = null;
+
+    function updateBadge() {
+      if (currentIndex === todayIndex) {
+        const tarih = today.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
+        noteBadge.textContent = `🌸 ${tarih}`;
+      } else {
+        noteBadge.textContent = `✨ Not ${currentIndex + 1}/${dailyMessages.length}`;
+      }
+    }
+
+    function typeWrite(text) {
+      clearInterval(typeTimer);
+      typeBox.textContent = "";
+      let i = 0;
+      typeTimer = setInterval(() => {
+        typeBox.textContent += text[i++] || "";
+        if (i >= text.length) clearInterval(typeTimer);
+      }, 24);
+    }
+
+    updateBadge();
+    typeWrite(dailyMessages[currentIndex]);
+
+    document.getElementById('replay').onclick = () => {
+      typeWrite(dailyMessages[currentIndex]);
+    };
+
+    document.getElementById('nextNote').onclick = () => {
+      currentIndex = (currentIndex + 1) % dailyMessages.length;
+      updateBadge();
+      typeWrite(dailyMessages[currentIndex]);
+    };
+
+    document.getElementById('copy').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(dailyMessages[currentIndex]);
+        showToast("Günün notu kopyalandı 💜");
+      } catch (e) {
+        showToast("Kopyalanamadı, tekrar dene.");
+      }
+    };
+
+    // Gizli Buton Modalı
+    const secretModal = document.getElementById('secretModal');
+    document.getElementById('secretBtn').onclick = () => secretModal.classList.add('open');
+    document.getElementById('closeModal').onclick = () => secretModal.classList.remove('open');
+    secretModal.addEventListener('click', (e) => {
+      if (e.target === secretModal) secretModal.classList.remove('open');
+    });
+
+    // Canlı Sevgili Sayacı (Saniyeli)
+    const startDate = new Date("2025-06-17T00:00:00");
+    function updateCounter() {
+      const now = new Date();
+      const diff = Math.max(0, now - startDate);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hrs = Math.floor(diff / (1000 * 60 * 60)) % 24;
+      const mins = Math.floor(diff / (1000 * 60)) % 60;
+      const secs = Math.floor(diff / 1000) % 60;
+
+      document.getElementById('cDays').textContent = days;
+      document.getElementById('cHours').textContent = String(hrs).padStart(2, '0');
+      document.getElementById('cMins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cSecs').textContent = String(secs).padStart(2, '0');
+      document.getElementById('dateLabel').textContent = `🌸 Başlangıç: ${startDate.toLocaleDateString('tr-TR', {
+        year: 'numeric', month: 'long', day: 'numeric', weekday: 'long'
+      })}`;
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // Çıkış
+    document.getElementById('logout').onclick = () => {
+      localStorage.clear();
+      location.replace("index.html");
+    };
+
+    // Ekrana dokununca uçan renkli kalpler / çiçekler
+    const clickIcons = ["💜", "🩷", "🌸", "✨", "🤍"];
+    addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button') || e.target.closest('.option') || e.target.closest('.game-heart')) return;
+      const h = document.createElement('div');
+      h.className = 'click-heart';
+      h.textContent = clickIcons[Math.floor(Math.random() * clickIcons.length)];
+      h.style.left = e.clientX + 'px';
+      h.style.top = e.clientY + 'px';
+      h.style.setProperty('--dx', (Math.random() * 50 - 25).toFixed(0) + 'px');
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1150);
+    });
+
+    // Mini Oyunlar
+    const gameArea = document.getElementById("gameArea");
+    const gameTabs = [...document.querySelectorAll('.game-tab')];
+    let catchTimer = null;
+
+    function selectTab(btn) {
+      if (catchTimer) clearInterval(catchTimer);
+      gameTabs.forEach(t => t.classList.remove('tab-active'));
+      btn.classList.add('tab-active');
+      gameArea.innerHTML = "";
+    }
+
+    document.getElementById("btnCatch").onclick = function () {
+      selectTab(this);
+      gameArea.innerHTML = `
+        <div class="game-box">
+          <div class="game-title">Kaçan kalbi yakala 💜</div>
+          <div class="catch-stage" id="catchStage">
+            <div class="game-heart" id="movingHeart">💜</div>
+          </div>
+          <div class="game-result" id="catchMsg"></div>
+        </div>
+      `;
+      const stage = document.getElementById("catchStage");
+      const h = document.getElementById("movingHeart");
+      const msg = document.getElementById("catchMsg");
+
+      h.onclick = () => {
+        msg.textContent = "Zaten hep sende. 💜";
+        h.textContent = "💖";
+        h.style.transform = "translate(0, 0) scale(1.25)";
+        h.style.pointerEvents = "none";
+        clearInterval(catchTimer);
+      };
+
+      const moveHeart = () => {
+        const maxX = Math.max(40, (stage.clientWidth / 2) - 44);
+        const maxY = Math.max(24, (stage.clientHeight / 2) - 34);
+        const rx = (Math.random() * 2 - 1) * maxX;
+        const ry = (Math.random() * 2 - 1) * maxY;
+        h.style.transform = `translate(${rx.toFixed(0)}px, ${ry.toFixed(0)}px)`;
+      };
+      catchTimer = setInterval(moveHeart, 620);
+    };
+
+    document.getElementById("btnSentence").onclick = function () {
+      selectTab(this);
+      gameArea.innerHTML = `
+        <div class="game-box">
+          <div class="game-title">Yanımda olunca her şey…</div>
+          <div class="option-grid">
+            <div class="option" data-ok="1">daha güzel</div>
+            <div class="option" data-ok="0">daha zor</div>
+          </div>
+          <div class="game-result" id="quizRes"></div>
+        </div>
+      `;
+      gameArea.querySelectorAll('.option').forEach(opt => {
+        opt.onclick = () => {
+          gameArea.querySelectorAll('.option').forEach(o => o.classList.remove('correct', 'wrong'));
+          const ok = opt.dataset.ok === "1";
+          opt.classList.add(ok ? 'correct' : 'wrong');
+          document.getElementById('quizRes').textContent = ok ? "💜 Doğru cevap." : "😅 Olmadı, tekrar seç.";
+        };
+      });
+    };
+
+    document.getElementById("btnJealous").onclick = function () {
+      selectTab(this);
+      gameArea.innerHTML = `
+        <div class="game-box">
+          <div class="game-title">Bu sayfa kimin?</div>
+          <div class="option-grid">
+            <div class="option" data-ok="1">Tuana Yerli</div>
+            <div class="option" data-ok="0">Başka biri</div>
+          </div>
+          <div class="game-result" id="quizRes"></div>
+        </div>
+      `;
+      gameArea.querySelectorAll('.option').forEach(opt => {
+        opt.onclick = () => {
+          gameArea.querySelectorAll('.option').forEach(o => o.classList.remove('correct', 'wrong'));
+          const ok = opt.dataset.ok === "1";
+          opt.classList.add(ok ? 'correct' : 'wrong');
+          document.getElementById('quizRes').textContent = ok ? "😏 Aynen öyle." : "🚫 Olmaz, sadece senin.";
+        };
+      });
+    };
+
+    // Arka Plan Yıldızları + Süzülen Yumuşak Lilyum Yaprakları
+    const canvas = document.getElementById("petalCanvas");
+    const ctx = canvas.getContext("2d");
+    let items = [];
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initCanvasItems();
+    }
+
+    function initCanvasItems() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      items = [];
+      // Yıldız parıltıları
+      const starCount = Math.min(55, Math.floor((w * h) / 18000));
+      for (let i = 0; i < starCount; i++) {
+        items.push({
+          type: 'star',
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.6 + 0.5,
+          vy: -(Math.random() * 0.22 + 0.05),
+          phase: Math.random() * Math.PI * 2,
+          color: Math.random() > 0.6 ? '244,114,182' : '245,232,255'
+        });
+      }
+      // Süzülen lilyum taç yaprakları
+      const petalCount = Math.min(18, Math.max(10, Math.floor(w / 75)));
+      for (let i = 0; i < petalCount; i++) {
+        items.push({
+          type: 'petal',
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size: Math.random() * 7 + 6,
+          vy: Math.random() * 0.45 + 0.22,
+          vx: Math.random() * 0.35 - 0.17,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.014,
+          sway: Math.random() * Math.PI * 2,
+          alpha: Math.random() * 0.28 + 0.14,
+          tint: i % 3 === 0 ? '#f5d0fe' : (i % 3 === 1 ? '#fbcfe8' : '#ffffff')
+        });
+      }
+    }
+
+    function drawLoop() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      for (const p of items) {
+        if (p.type === 'star') {
+          p.y += p.vy;
+          p.phase += 0.025;
+          if (p.y < -8) { p.y = h + 8; p.x = Math.random() * w; }
+          const a = 0.25 + (0.5 + 0.5 * Math.sin(p.phase)) * 0.5;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.color}, ${a})`;
+          ctx.fill();
+        } else {
+          p.sway += 0.015;
+          p.x += p.vx + Math.sin(p.sway) * 0.3;
+          p.y += p.vy;
+          p.rot += p.vrot;
+
+          if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
+          if (p.x < -20) p.x = w + 20;
+          if (p.x > w + 20) p.x = -20;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.tint;
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size);
+          ctx.bezierCurveTo(p.size * 0.7, -p.size * 0.4, p.size * 0.7, p.size * 0.5, 0, p.size);
+          ctx.bezierCurveTo(-p.size * 0.7, p.size * 0.5, -p.size * 0.7, -p.size * 0.4, 0, -p.size);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+      requestAnimationFrame(drawLoop);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    drawLoop();
+  </script>
+</body>
+</html>

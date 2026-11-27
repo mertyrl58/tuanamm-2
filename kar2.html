@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Kalp Yakalamaca • Tuana</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #040714;
+      --card-bg: rgba(14, 19, 42, 0.62);
+      --border: rgba(186, 230, 253, 0.16);
+      --text: #f0f9ff;
+      --muted: rgba(203, 213, 255, 0.72);
+      --ice: #38bdf8;
+      --violet: #a78bfa;
+      --rose: #f472b6;
+      --gold: #fde047;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100svh;
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg-deep);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 14px 28px;
+      position: relative;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Kış Aurorası */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.34;
+      animation: drift 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 480px; height: 420px;
+      background: radial-gradient(circle, #0284c7, transparent 70%);
+      top: -140px; left: -100px;
+    }
+
+    .orb-2 {
+      width: 440px; height: 440px;
+      background: radial-gradient(circle, #7c3aed, transparent 70%);
+      top: 18%; right: -120px;
+      animation-delay: -6s;
+    }
+
+    .orb-3 {
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, #ec4899, transparent 70%);
+      bottom: -110px; left: 20%;
+      opacity: 0.24;
+      animation-delay: -10s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -24px) scale(1.1); }
+    }
+
+    /* Arka Plan Kar Canvas */
+    #snow {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .shell {
+      position: relative;
+      z-index: 5;
+      width: min(640px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Üst Çubuk */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(10, 16, 36, 0.65);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .pill-btn.active {
+      background: rgba(244, 114, 182, 0.2);
+      border-color: rgba(244, 114, 182, 0.45);
+      color: #fbcfe8;
+    }
+
+    /* Ana Oyun Kartı */
+    .game-card {
+      position: relative;
+      overflow: hidden;
+      padding: 22px 18px 18px;
+      border-radius: 26px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      text-align: center;
+    }
+
+    .game-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 26px;
+      padding: 1px;
+      background: linear-gradient(
+        135deg,
+        rgba(56, 189, 248, 0.45),
+        rgba(167, 139, 250, 0.3) 45%,
+        rgba(244, 114, 182, 0.35) 90%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .corner-lily {
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    .corner-lily.tl { top: -20px; left: -20px; transform: rotate(22deg); }
+    .corner-lily.tr { top: -20px; right: -20px; transform: rotate(-22deg) scaleX(-1); }
+
+    h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(26px, 6.5vw, 38px);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      background: linear-gradient(120deg, #ffffff 12%, #bae6fd 45%, #e9d5ff 72%, #fbcfe8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 12.5px;
+      color: var(--muted);
+      letter-spacing: 0.8px;
+      margin-bottom: 16px;
+    }
+
+    /* HUD İstatistik Kutuları */
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      padding: 10px 8px;
+      border-radius: 16px;
+      background: rgba(5, 9, 24, 0.52);
+      border: 1px solid rgba(186, 230, 253, 0.14);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: rgba(186, 230, 253, 0.65);
+      margin-bottom: 2px;
+    }
+
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(135deg, #ffffff, #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .stat-val.rose {
+      background: linear-gradient(135deg, #ffffff, #f472b6);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .stat-val.gold {
+      background: linear-gradient(135deg, #ffffff, #fde047);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    /* Süre İlerleme Çubuğu */
+    .time-bar-wrap {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .time-bar {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6);
+      transition: width 0.25s linear;
+    }
+
+    /* Oyun Sahnesi */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(320px, 50svh, 430px);
+      border-radius: 20px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 20%, rgba(30, 24, 68, 0.65), rgba(5, 7, 20, 0.85));
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.45);
+    }
+
+    #gameCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Ağır Çekim Göstergesi */
+    .slow-badge {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.22);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #e0f2fe;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .slow-badge.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Başlangıç & Bitiş Katmanı */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      background: rgba(6, 9, 24, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: opacity 0.3s ease;
+    }
+
+    .overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .overlay-icon {
+      width: 56px;
+      height: 56px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 16px rgba(244, 114, 182, 0.5));
+    }
+
+    .overlay h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 26px;
+      margin-bottom: 8px;
+      background: linear-gradient(120deg, #fff, #fbcfe8, #bae6fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .overlay p {
+      max-width: 340px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .legend span {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e0f2fe;
+    }
+
+    .btn-play {
+      min-width: 190px;
+      min-height: 48px;
+      padding: 12px 24px;
+      border: 0;
+      border-radius: 15px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6, #0ea5e9);
+      background-size: 160% 160%;
+      box-shadow: 0 12px 28px rgba(139, 92, 246, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-play:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(236, 72, 153, 0.45);
+      filter: brightness(1.07);
+    }
+
+    .btn-play:active {
+      transform: translateY(0);
+    }
+
+    .hint-footer {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: rgba(203, 213, 255, 0.56);
+    }
+  </style>
+</head>
+<body>
+  <!-- Buzul Lilyum SVG Şablonu -->
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <linearGradient id="gLily1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="50%" stop-color="#fbcfe8" />
+        <stop offset="100%" stop-color="#ec4899" />
+      </linearGradient>
+      <linearGradient id="gLily2" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="55%" stop-color="#bae6fd" />
+        <stop offset="100%" stop-color="#8b5cf6" />
+      </linearGradient>
+      <symbol id="winter-lily" viewBox="0 0 120 120">
+        <path d="M60 58 C45 38, 44 16, 60 6 C76 16, 75 38, 60 58 Z" fill="url(#gLily2)" opacity="0.85" transform="rotate(30 60 58)"/>
+        <path d="M60 58 C45 38, 44 16, 60 6 C76 16, 75 38, 60 58 Z" fill="url(#gLily2)" opacity="0.85" transform="rotate(150 60 58)"/>
+        <path d="M60 58 C45 38, 44 16, 60 6 C76 16, 75 38, 60 58 Z" fill="url(#gLily2)" opacity="0.85" transform="rotate(270 60 58)"/>
+        <path d="M60 58 C43 38, 42 15, 60 5 C78 15, 77 38, 60 58 Z" fill="url(#gLily1)" transform="rotate(-30 60 58)"/>
+        <path d="M60 58 C43 38, 42 15, 60 5 C78 15, 77 38, 60 58 Z" fill="url(#gLily1)" transform="rotate(90 60 58)"/>
+        <path d="M60 58 C43 38, 42 15, 60 5 C78 15, 77 38, 60 58 Z" fill="url(#gLily1)" transform="rotate(210 60 58)"/>
+        <circle cx="60" cy="58" r="6" fill="#fff"/>
+        <circle cx="60" cy="58" r="3" fill="#fde047"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Arka Plan -->
+  <div class="aurora" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <main class="shell">
+    <!-- Üst Menü -->
+    <nav class="topbar">
+      <a class="pill-btn" href="kar.html">← Kış Modu</a>
+      <button class="pill-btn active" id="soundBtn" type="button">🔊 Ses Açık</button>
+    </nav>
+
+    <!-- Oyun Kartı -->
+    <section class="game-card">
+      <svg class="corner-lily tl" viewBox="0 0 120 120" aria-hidden="true"><use href="#winter-lily"/></svg>
+      <svg class="corner-lily tr" viewBox="0 0 120 120" aria-hidden="true"><use href="#winter-lily"/></svg>
+
+      <h1>SEVİYOM SENİ</h1>
+      <div class="subtitle">MERT ♥ TUANA • KALP YAKALAMACA</div>
+
+      <!-- İstatistikler -->
+      <div class="hud">
+        <div class="stat-box">
+          <div class="stat-lbl">Süre</div>
+          <div class="stat-val" id="time">30s</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">Puan</div>
+          <div class="stat-val rose" id="score">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">Rekor</div>
+          <div class="stat-val gold" id="best">0</div>
+        </div>
+      </div>
+
+      <div class="time-bar-wrap" aria-hidden="true">
+        <div class="time-bar" id="timeBar"></div>
+      </div>
+
+      <!-- Oyun Alanı -->
+      <div class="stage-wrap" id="stageWrap">
+        <canvas id="gameCanvas"></canvas>
+        <div class="slow-badge" id="slowBadge">❄️ Ağır Çekim Aktif!</div>
+
+        <!-- Başlangıç / Bitiş Overlay -->
+        <div class="overlay" id="overlay">
+          <svg class="overlay-icon" viewBox="0 0 120 120" aria-hidden="true"><use href="#winter-lily"/></svg>
+          <h2 id="ovTitle">Hazır mısın Tuana?</h2>
+          <p id="ovDesc">Gökyüzünden düşen kalpleri yakala, özel lilyumlarla ekstra puan ve süre kazan!</p>
+          <div class="legend" id="ovLegend">
+            <span>💖 Kalp: +1</span>
+            <span>🌸 Lilyum: +3 & +2sn</span>
+            <span>❄️ Kar: Ağır Çekim</span>
+          </div>
+          <button class="btn-play" id="startBtn" type="button">Oyuna Başla 💜</button>
+        </div>
+      </div>
+
+      <div class="hint-footer" id="hintText">Düşen kalplere dokun ve hepsini yakala ✨</div>
+    </section>
+  </main>
+
+  <script>
+    /* ===== 1. ARKA PLAN KAR ANİMASYONU ===== */
+    const snowCanvas = document.getElementById("snow");
+    const sCtx = snowCanvas.getContext("2d");
+    let sw = window.innerWidth, sh = window.innerHeight, flakes = [];
+
+    function resizeSnow() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      sw = window.innerWidth;
+      sh = window.innerHeight;
+      snowCanvas.width = sw * dpr;
+      snowCanvas.height = sh * dpr;
+      snowCanvas.style.width = sw + "px";
+      snowCanvas.style.height = sh + "px";
+      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const count = Math.min(110, Math.floor((sw * sh) / 9000));
+      flakes = Array.from({ length: count }, () => {
+        const d = Math.random();
+        return {
+          x: Math.random() * sw,
+          y: Math.random() * sh,
+          r: 0.9 + d * 2.2,
+          v: 0.4 + d * 1.2,
+          sway: Math.random() * Math.PI * 2,
+          a: 0.22 + d * 0.52
+        };
+      });
+    }
+
+    function drawSnow() {
+      sCtx.clearRect(0, 0, sw, sh);
+      sCtx.fillStyle = "#ffffff";
+      for (const f of flakes) {
+        f.sway += 0.016;
+        f.y += f.v;
+        f.x += Math.sin(f.sway) * 0.4;
+        if (f.y > sh + 8) { f.y = -8; f.x = Math.random() * sw; }
+        sCtx.globalAlpha = f.a;
+        sCtx.beginPath();
+        sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+      sCtx.globalAlpha = 1;
+      requestAnimationFrame(drawSnow);
+    }
+
+    /* ===== 2. TATLI SES EFEKTLERİ (WEB AUDIO) ===== */
+    let soundOn = true;
+    let audioCtx = null;
+    const soundBtn = document.getElementById("soundBtn");
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function playTone(freq, dur = 0.12, type = "sine", vol = 0.14, delay = 0) {
+      if (!soundOn || !audioCtx) return;
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.25, now + dur);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.02);
+    }
+
+    function playCatchSound(itemType) {
+      if (!soundOn) return;
+      ensureAudio();
+      if (itemType === "lily") {
+        playTone(587, 0.14, "triangle", 0.16, 0);
+        playTone(784, 0.16, "triangle", 0.16, 0.06);
+        playTone(1046, 0.22, "sine", 0.16, 0.12);
+      } else if (itemType === "ice") {
+        playTone(880, 0.18, "sine", 0.13, 0);
+        playTone(660, 0.22, "sine", 0.12, 0.07);
+      } else {
+        playTone(520 + Math.random() * 140, 0.11, "sine", 0.13, 0);
+      }
+    }
+
+    soundBtn.addEventListener("click", () => {
+      soundOn = !soundOn;
+      soundBtn.textContent = soundOn ? "🔊 Ses Açık" : "🔇 Ses Kapalı";
+      soundBtn.classList.toggle("active", soundOn);
+      if (soundOn) ensureAudio();
+    });
+
+    /* ===== 3. KALP YAKALAMACA OYUN MOTORU ===== */
+    const stageWrap = document.getElementById("stageWrap");
+    const gCanvas = document.getElementById("gameCanvas");
+    const gCtx = gCanvas.getContext("2d");
+
+    const timeEl = document.getElementById("time");
+    const scoreEl = document.getElementById("score");
+    const bestEl = document.getElementById("best");
+    const timeBar = document.getElementById("timeBar");
+    const slowBadge = document.getElementById("slowBadge");
+    const overlay = document.getElementById("overlay");
+    const ovTitle = document.getElementById("ovTitle");
+    const ovDesc = document.getElementById("ovDesc");
+    const ovLegend = document.getElementById("ovLegend");
+    const startBtn = document.getElementById("startBtn");
+    const hintText = document.getElementById("hintText");
+
+    const GAME_DURATION = 30;
+    let gw = 400, gh = 340;
+    let score = 0;
+    let bestScore = Number(localStorage.getItem("tuana_heart_best") || 0);
+    bestEl.textContent = bestScore;
+
+    let timeLeft = GAME_DURATION;
+    let gameActive = false;
+    let items = [];
+    let bursts = [];
+    let floats = [];
+    let spawnTimer = 0;
+    let slowTimer = 0;
+    let combo = 0;
+
+    function resizeGame() {
+      const rect = stageWrap.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      gw = Math.max(260, Math.floor(rect.width));
+      gh = Math.max(260, Math.floor(rect.height));
+      gCanvas.width = gw * dpr;
+      gCanvas.height = gh * dpr;
+      gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function spawnItem() {
+      const roll = Math.random();
+      let type = "heart";
+      if (roll > 0.88) type = "lily";
+      else if (roll > 0.79) type = "ice";
+
+      const size = type === "lily" ? 36 : (type === "ice" ? 32 : 28 + Math.random() * 12);
+      const pad = size + 16;
+      const baseSpeed = type === "lily"
+        ? 115 + Math.random() * 45
+        : (type === "ice" ? 95 + Math.random() * 40 : 75 + Math.random() * 65);
+
+      items.push({
+        type,
+        x: pad + Math.random() * Math.max(20, gw - pad * 2),
+        y: -size,
+        size,
+        speed: baseSpeed,
+        swayPhase: Math.random() * Math.PI * 2,
+        swayAmp: 16 + Math.random() * 20,
+        rot: (Math.random() - 0.5) * 0.4,
+        color: type === "heart"
+          ? `hsl(${325 + Math.random() * 32}, 90%, 66%)`
+          : (type === "lily" ? "#fbcfe8" : "#38bdf8")
+      });
+    }
+
+    // Parlak Neon Kalp Çizimi (merkezli)
+    function drawHeartShape(cx, cy, size, color) {
+      gCtx.save();
+      gCtx.translate(cx, cy);
+      const s = size / 2;
+      gCtx.fillStyle = color;
+      gCtx.shadowBlur = 14;
+      gCtx.shadowColor = color;
+      gCtx.beginPath();
+      gCtx.moveTo(0, s * 0.85);
+      gCtx.bezierCurveTo(-s * 1.15, s * 0.15, -s * 1.15, -s * 0.85, 0, -s * 0.3);
+      gCtx.bezierCurveTo(s * 1.15, -s * 0.85, s * 1.15, s * 0.15, 0, s * 0.85);
+      gCtx.fill();
+
+      // Üst parıltı
+      gCtx.shadowBlur = 0;
+      gCtx.fillStyle = "rgba(255,255,255,0.4)";
+      gCtx.beginPath();
+      gCtx.ellipse(-s * 0.36, -s * 0.25, s * 0.18, s * 0.1, -0.5, 0, Math.PI * 2);
+      gCtx.fill();
+      gCtx.restore();
+    }
+
+    // Özel Lilyum Çiçeği Çizimi (merkezli)
+    function drawLilyShape(cx, cy, size, rot) {
+      gCtx.save();
+      gCtx.translate(cx, cy);
+      gCtx.rotate(rot);
+      gCtx.shadowBlur = 16;
+      gCtx.shadowColor = "#f472b6";
+
+      for (let i = 0; i < 6; i++) {
+        gCtx.save();
+        gCtx.rotate((Math.PI * 2 * i) / 6);
+        gCtx.fillStyle = i % 2 === 0 ? "#fbcfe8" : "#ffffff";
+        gCtx.beginPath();
+        gCtx.ellipse(0, -size * 0.34, size * 0.17, size * 0.36, 0, 0, Math.PI * 2);
+        gCtx.fill();
+        gCtx.restore();
+      }
+      gCtx.fillStyle = "#fde047";
+      gCtx.beginPath();
+      gCtx.arc(0, 0, size * 0.14, 0, Math.PI * 2);
+      gCtx.fill();
+      gCtx.restore();
+    }
+
+    // Özel Buz Kristali Çizimi
+    function drawIceShape(cx, cy, size, rot) {
+      gCtx.save();
+      gCtx.translate(cx, cy);
+      gCtx.rotate(rot);
+      gCtx.strokeStyle = "#7dd3fc";
+      gCtx.lineWidth = 2.6;
+      gCtx.lineCap = "round";
+      gCtx.shadowBlur = 14;
+      gCtx.shadowColor = "#38bdf8";
+
+      const r = size * 0.48;
+      for (let i = 0; i < 6; i++) {
+        gCtx.save();
+        gCtx.rotate((Math.PI * i) / 3);
+        gCtx.beginPath();
+        gCtx.moveTo(0, 0);
+        gCtx.lineTo(0, -r);
+        gCtx.moveTo(0, -r * 0.62);
+        gCtx.lineTo(-r * 0.24, -r * 0.8);
+        gCtx.moveTo(0, -r * 0.62);
+        gCtx.lineTo(r * 0.24, -r * 0.8);
+        gCtx.stroke();
+        gCtx.restore();
+      }
+      gCtx.restore();
+    }
+
+    function createBurst(x, y, color, count = 14) {
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+        const spd = 65 + Math.random() * 140;
+        bursts.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          r: 2 + Math.random() * 2.5,
+          color,
+          alpha: 1
+        });
+      }
+    }
+
+    function addFloatText(x, y, text, color) {
+      floats.push({ x, y, text, color, alpha: 1 });
+    }
+
+    function checkHit(px, py) {
+      if (!gameActive) return;
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i];
+        const hitRadius = it.size * 0.72 + 16; // Mobilde rahat yakalama payı
+        const dx = px - it.x;
+        const dy = py - it.y;
+        if (dx * dx + dy * dy <= hitRadius * hitRadius) {
+          items.splice(i, 1);
+          combo++;
+          playCatchSound(it.type);
+
+          if (it.type === "lily") {
+            score += 3;
+            timeLeft = Math.min(GAME_DURATION + 5, timeLeft + 2);
+            createBurst(it.x, it.y, "#fde047", 20);
+            addFloatText(it.x, it.y, "+3 🌸 +2sn", "#fde047");
+          } else if (it.type === "ice") {
+            score += 2;
+            slowTimer = 3.2;
+            slowBadge.classList.add("show");
+            createBurst(it.x, it.y, "#38bdf8", 18);
+            addFloatText(it.x, it.y, "+2 ❄️ Yavaş!", "#7dd3fc");
+          } else {
+            score += 1;
+            createBurst(it.x, it.y, it.color, 12);
+            const label = combo >= 5 && combo % 5 === 0 ? `+1 🔥 ${combo}x` : "+1 💜";
+            addFloatText(it.x, it.y, label, "#fbcfe8");
+          }
+
+          scoreEl.textContent = score;
+          if (score > bestScore) {
+            bestScore = score;
+            bestEl.textContent = bestScore;
+            localStorage.setItem("tuana_heart_best", String(bestScore));
+          }
+          return;
+        }
+      }
+    }
+
+    function handlePointer(e) {
+      if (!gameActive) return;
+      e.preventDefault();
+      const rect = gCanvas.getBoundingClientRect();
+      const points = e.changedTouches
+        ? [...e.changedTouches].map(t => ({ x: t.clientX, y: t.clientY }))
+        : [{ x: e.clientX, y: e.clientY }];
+
+      for (const pt of points) {
+        const x = ((pt.x - rect.left) / rect.width) * gw;
+        const y = ((pt.y - rect.top) / rect.height) * gh;
+        checkHit(x, y);
+      }
+    }
+
+    gCanvas.addEventListener("mousedown", handlePointer);
+    gCanvas.addEventListener("touchstart", handlePointer, { passive: false });
+
+    function startGame() {
+      ensureAudio();
+      score = 0;
+      timeLeft = GAME_DURATION;
+      combo = 0;
+      items = [];
+      bursts = [];
+      floats = [];
+      slowTimer = 0;
+      spawnTimer = 0.2;
+      gameActive = true;
+
+      scoreEl.textContent = "0";
+      timeEl.textContent = GAME_DURATION + "s";
+      timeBar.style.width = "100%";
+      slowBadge.classList.remove("show");
+      overlay.classList.add("hidden");
+      hintText.textContent = "🌸 Lilyumları kaçırma, hem +3 puan hem +2 saniye verir!";
+    }
+
+    function endGame() {
+      gameActive = false;
+      slowBadge.classList.remove("show");
+
+      let note = "Harikasın Tuana, kalbim zaten hep sende 💜";
+      if (score >= 40) note = "İnanılmaz hız! Bütün kalpleri topladın, kalbimin tek sahibi sensin 👑💖";
+      else if (score >= 25) note = "Süpersin! Lilyumlar kadar hızlı ve güzelsin 🌸💜";
+      else if (score >= 12) note = "Çok tatlı oynadın Tuana, bir tur daha deneyelim mi? ✨";
+
+      ovTitle.textContent = `Final Skoru: ${score}`;
+      ovDesc.textContent = note;
+      ovLegend.innerHTML = `<span>🏆 En Yüksek Rekor: ${bestScore}</span>`;
+      startBtn.textContent = "Tekrar Oyna ❄️";
+      overlay.classList.remove("hidden");
+      hintText.textContent = "Oyun bitti! İstediğin zaman yeniden oynayabilirsin 💜";
+    }
+
+    startBtn.addEventListener("click", startGame);
+
+    /* ===== 4. ANA OYUN DÖNGÜSÜ (60Hz / 120Hz UYUMLU) ===== */
+    let lastTime = performance.now();
+
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      gCtx.clearRect(0, 0, gw, gh);
+
+      if (gameActive) {
+        // Süre akışı
+        timeLeft -= dt;
+        if (timeLeft <= 0) {
+          timeLeft = 0;
+          timeEl.textContent = "0s";
+          timeBar.style.width = "0%";
+          endGame();
+        } else {
+          timeEl.textContent = Math.ceil(timeLeft) + "s";
+          timeBar.style.width = Math.min(100, (timeLeft / GAME_DURATION) * 100) + "%";
+        }
+
+        // Ağır çekim süresi
+        let speedFactor = 1;
+        if (slowTimer > 0) {
+          slowTimer -= dt;
+          speedFactor = 0.48;
+          if (slowTimer <= 0) slowBadge.classList.remove("show");
+        }
+
+        // Yeni öğe üretimi
+        spawnTimer -= dt;
+        if (spawnTimer <= 0) {
+          spawnItem();
+          // Süre ilerledikçe tatlı bir tempo artışı
+          const pace = Math.max(0.42, 0.78 - (GAME_DURATION - timeLeft) * 0.01);
+          spawnTimer = pace * (0.75 + Math.random() * 0.5);
+        }
+
+        // Öğeleri güncelle ve çiz
+        for (let i = items.length - 1; i >= 0; i--) {
+          const it = items[i];
+          it.swayPhase += dt * 2.2;
+          it.y += it.speed * speedFactor * dt;
+          it.x += Math.sin(it.swayPhase) * it.swayAmp * dt * speedFactor;
+          it.x = Math.max(it.size, Math.min(gw - it.size, it.x));
+          it.rot += dt * (it.type === "heart" ? 0 : 1.1);
+
+          if (it.type === "heart") drawHeartShape(it.x, it.y, it.size, it.color);
+          else if (it.type === "lily") drawLilyShape(it.x, it.y, it.size, it.rot);
+          else drawIceShape(it.x, it.y, it.size, it.rot);
+
+          if (it.y > gh + it.size) {
+            items.splice(i, 1);
+            combo = 0;
+          }
+        }
+      }
+
+      // Patlama kıvılcımları
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i];
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+        b.vy += 120 * dt;
+        b.alpha -= dt * 1.8;
+        if (b.alpha <= 0) {
+          bursts.splice(i, 1);
+          continue;
+        }
+        gCtx.save();
+        gCtx.globalAlpha = b.alpha;
+        gCtx.fillStyle = b.color;
+        gCtx.beginPath();
+        gCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        gCtx.fill();
+        gCtx.restore();
+      }
+
+      // Uçuşan puan yazıları
+      for (let i = floats.length - 1; i >= 0; i--) {
+        const f = floats[i];
+        f.y -= 52 * dt;
+        f.alpha -= dt * 1.25;
+        if (f.alpha <= 0) {
+          floats.splice(i, 1);
+          continue;
+        }
+        gCtx.save();
+        gCtx.globalAlpha = f.alpha;
+        gCtx.font = "700 15px 'Plus Jakarta Sans', sans-serif";
+        gCtx.textAlign = "center";
+        gCtx.fillStyle = f.color;
+        gCtx.shadowColor = "rgba(0,0,0,0.6)";
+        gCtx.shadowBlur = 6;
+        gCtx.fillText(f.text, f.x, f.y);
+        gCtx.restore();
+      }
+
+      requestAnimationFrame(loop);
+    }
+
+    window.addEventListener("resize", () => {
+      resizeSnow();
+      resizeGame();
+    });
+
+    resizeSnow();
+    resizeGame();
+    drawSnow();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

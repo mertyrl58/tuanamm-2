@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Tuana • Yeni Yıl Modu</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #040714;
+      --card-bg: rgba(14, 19, 42, 0.56);
+      --border: rgba(186, 230, 253, 0.16);
+      --text: #f0f9ff;
+      --muted: rgba(203, 213, 255, 0.72);
+      --ice: #38bdf8;
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --rose: #f472b6;
+      --gold: #fde047;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100svh;
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg-deep);
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-tap-highlight-color: transparent;
+      position: relative;
+    }
+
+    /* Kuzey Işıkları (Kış Aurorası) */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.34;
+      animation: auroraDrift 18s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 520px; height: 420px;
+      background: radial-gradient(circle, #0284c7, transparent 70%);
+      top: -140px; left: -100px;
+    }
+
+    .orb-2 {
+      width: 460px; height: 460px;
+      background: radial-gradient(circle, #7c3aed, transparent 70%);
+      top: 15%; right: -130px;
+      animation-delay: -6s;
+      animation-duration: 22s;
+    }
+
+    .orb-3 {
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, #ec4899, transparent 72%);
+      bottom: -100px; left: 18%;
+      opacity: 0.2;
+      animation-delay: -10s;
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(36px, -24px) scale(1.12); }
+    }
+
+    /* Kar ve Havai Fişek Katmanı */
+    #winterCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Ana Kapsayıcı */
+    .container {
+      position: relative;
+      z-index: 5;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 18px 16px 46px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Buzlu Cam Kartlar */
+    .panel {
+      position: relative;
+      overflow: hidden;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 24px;
+      padding: 1px;
+      background: linear-gradient(
+        135deg,
+        rgba(56, 189, 248, 0.42),
+        rgba(167, 139, 250, 0.26) 45%,
+        rgba(244, 114, 182, 0.2) 85%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Üst Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(10, 16, 36, 0.62);
+      border: 1px solid rgba(186, 230, 253, 0.16);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      flex-wrap: wrap;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .back-link:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #bae6fd;
+    }
+
+    .brand-tag svg {
+      width: 22px;
+      height: 22px;
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.6));
+    }
+
+    .clock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #e0f2fe;
+    }
+
+    .clock-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.75); }
+    }
+
+    /* Hero + Geri Sayım Paneli */
+    .hero {
+      text-align: center;
+      padding: 28px 22px 24px;
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.12), rgba(14, 19, 42, 0.64) 55%, rgba(167, 139, 250, 0.12));
+    }
+
+    .corner-lily {
+      position: absolute;
+      width: 104px;
+      height: 104px;
+      opacity: 0.24;
+      pointer-events: none;
+      filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.35));
+    }
+
+    .corner-lily.tl { top: -22px; left: -22px; transform: rotate(22deg); }
+    .corner-lily.br { bottom: -22px; right: -22px; transform: rotate(-16deg); }
+
+    .mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(167, 139, 250, 0.18));
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #e0f2fe;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(28px, 6.8vw, 44px);
+      line-height: 1.18;
+      margin-bottom: 10px;
+      background: linear-gradient(120deg, #ffffff 15%, #bae6fd 50%, #e9d5ff 78%, #fbcfe8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      max-width: 540px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    /* 4'lü Geri Sayım Kutuları */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      max-width: 560px;
+      margin: 0 auto 14px;
+    }
+
+    .cd-box {
+      padding: 16px 8px 14px;
+      border-radius: 18px;
+      background: rgba(5, 9, 24, 0.54);
+      border: 1px solid rgba(125, 211, 252, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .cd-num {
+      font-size: clamp(24px, 6vw, 34px);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+      background: linear-gradient(135deg, #ffffff 20%, #38bdf8 70%, #c084fc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .cd-lbl {
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: rgba(186, 230, 253, 0.68);
+    }
+
+    .target-note {
+      font-size: 12.5px;
+      color: rgba(203, 213, 255, 0.6);
+    }
+
+    /* Alt İkili Grid */
+    .two-col {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 720px) {
+      .two-col {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .mini-pill {
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: #bae6fd;
+      white-space: nowrap;
+    }
+
+    /* Dilek Kutusu */
+    .wish-box {
+      min-height: 82px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: rgba(5, 9, 24, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 15px;
+      line-height: 1.68;
+      color: #f0f9ff;
+      display: flex;
+      align-items: center;
+      transition: opacity 0.25s ease;
+    }
+
+    /* Butonlar */
+    .btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .btn {
+      flex: 1 1 auto;
+      min-height: 46px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(139, 92, 246, 0.36);
+      filter: brightness(1.07);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn.rose {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      box-shadow: 0 10px 24px rgba(236, 72, 153, 0.28);
+    }
+
+    .btn.ghost {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(186, 230, 253, 0.18);
+      box-shadow: none;
+      color: #e0f2fe;
+      font-weight: 500;
+    }
+
+    .btn.ghost:hover {
+      background: rgba(56, 189, 248, 0.14);
+      box-shadow: none;
+    }
+
+    .sky-hint {
+      text-align: center;
+      font-size: 12.5px;
+      color: rgba(186, 230, 253, 0.52);
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Buzul Lilyum SVG Şablonu -->
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;" aria-hidden="true">
+    <defs>
+      <linearGradient id="iceLily1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="52%" stop-color="#bae6fd" />
+        <stop offset="100%" stop-color="#818cf8" />
+      </linearGradient>
+      <linearGradient id="iceLily2" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fdf4ff" />
+        <stop offset="55%" stop-color="#fbcfe8" />
+        <stop offset="100%" stop-color="#38bdf8" />
+      </linearGradient>
+      <symbol id="frost-lily" viewBox="0 0 120 120">
+        <path d="M60 58 C45 38, 44 16, 60 6 C76 16, 75 38, 60 58 Z" fill="url(#iceLily1)" opacity="0.82" transform="rotate(30 60 58)"/>
+        <path d="M60 58 C45 38, 44 16, 60 6 C76 16, 75 38, 60 58 Z" fill="url(#iceLily1)" opacity="0.82" transform="rotate(150 60 58)"/>
+        <path d="M60 58 C45 38, 44 16, 60 6 C76 16, 75 38, 60 58 Z" fill="url(#iceLily1)" opacity="0.82" transform="rotate(270 60 58)"/>
+        <path d="M60 58 C43 38, 42 15, 60 5 C78 15, 77 38, 60 58 Z" fill="url(#iceLily2)" transform="rotate(-30 60 58)"/>
+        <path d="M60 58 C43 38, 42 15, 60 5 C78 15, 77 38, 60 58 Z" fill="url(#iceLily2)" transform="rotate(90 60 58)"/>
+        <path d="M60 58 C43 38, 42 15, 60 5 C78 15, 77 38, 60 58 Z" fill="url(#iceLily2)" transform="rotate(210 60 58)"/>
+        <circle cx="60" cy="58" r="6" fill="#ffffff"/>
+        <circle cx="60" cy="58" r="3" fill="#38bdf8"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Arka Plan -->
+  <div class="aurora" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="winterCanvas" aria-hidden="true"></canvas>
+
+  <div class="container">
+    <!-- Üst Çubuk -->
+    <header class="topbar">
+      <div class="top-left">
+        <a class="back-link" href="ana.html">← Geri Dön</a>
+        <div class="brand-tag">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#frost-lily"/></svg>
+          <span>Tuana • Kış Modu</span>
+        </div>
+      </div>
+      <div class="clock-pill" aria-label="Canlı Saat">
+        <span class="clock-dot"></span>
+        <span id="clock">--:--:--</span>
+      </div>
+    </header>
+
+    <!-- Ana Geri Sayım Kartı -->
+    <section class="panel hero">
+      <svg class="corner-lily tl" viewBox="0 0 120 120" aria-hidden="true"><use href="#frost-lily"/></svg>
+      <svg class="corner-lily br" viewBox="0 0 120 120" aria-hidden="true"><use href="#frost-lily"/></svg>
+
+      <div class="mode-badge">❄️ Yeni Yıl Modu • Kış & Neon</div>
+      <h1 id="heroTitle">Mutlu Yıllar Tuana</h1>
+      <p class="lead">
+        Kar yağıyor, zaman akıyor… Yeni yılın her günü sana huzur, gülüş ve birlikte geçireceğimiz en güzel anıları getirsin.
+      </p>
+
+      <div class="countdown-grid" aria-live="polite">
+        <div class="cd-box">
+          <div class="cd-num" id="cdDays">00</div>
+          <div class="cd-lbl">Gün</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-num" id="cdHours">00</div>
+          <div class="cd-lbl">Saat</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-num" id="cdMins">00</div>
+          <div class="cd-lbl">Dakika</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-num" id="cdSecs">00</div>
+          <div class="cd-lbl">Saniye</div>
+        </div>
+      </div>
+
+      <div class="target-note" id="targetLabel">Yeni yıla geri sayım devam ediyor ✨</div>
+    </section>
+
+    <!-- Alt İki Kart: Dilekler ve Aksiyonlar -->
+    <div class="two-col">
+      <!-- Yeni Yıl Dilek Kartı -->
+      <section class="panel">
+        <div class="section-head">
+          <h2>Yeni Yıl Dileğim</h2>
+          <span class="mini-pill" id="wishCount">✨ 1 / 6</span>
+        </div>
+        <div class="wish-box" id="wishText"></div>
+        <div class="btns">
+          <button class="btn" id="nextWish" type="button">Yeni Dilek Aç ❄️</button>
+          <button class="btn ghost" id="fireworkBtn" type="button">Gökyüzünü Aydınlat 🎆</button>
+        </div>
+      </section>
+
+      <!-- Kış Aktiviteleri & Oyun -->
+      <section class="panel">
+        <div class="section-head">
+          <h2>Kış Sürprizi</h2>
+          <span class="mini-pill">🎮 Oyun</span>
+        </div>
+        <p style="color:var(--muted); font-size:14.5px; line-height:1.65;">
+          Kar yağarken biraz eğlenmek istersen kalp yakalamaca seni bekliyor. İstersen karın şiddetini de değiştirebilirsin.
+        </p>
+        <div class="btns">
+          <a class="btn rose" href="kar2.html">🎮 Kalp Yakalamaca</a>
+          <button class="btn ghost" id="snowToggle" type="button">🌨️ Karı Hızlandır</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="sky-hint">✨ İpucu: Boş alana dokunduğunda gökyüzünde havai fişek patlar</div>
+  </div>
+
+  <script>
+    /* ===== SAAT + GERİ SAYIM ===== */
+    const pad = (n) => String(n).padStart(2, "0");
+
+    function updateTime() {
+      const now = new Date();
+      document.getElementById("clock").textContent =
+        `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+      const nextYear = now.getFullYear() + 1;
+      const target = new Date(nextYear, 0, 1, 0, 0, 0);
+      let diff = target - now;
+      if (diff < 0) diff = 0;
+
+      const totalSec = Math.floor(diff / 1000);
+      const d = Math.floor(totalSec / 86400);
+      const h = Math.floor((totalSec % 86400) / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+
+      document.getElementById("cdDays").textContent = d;
+      document.getElementById("cdHours").textContent = pad(h);
+      document.getElementById("cdMins").textContent = pad(m);
+      document.getElementById("cdSecs").textContent = pad(s);
+      document.getElementById("targetLabel").textContent =
+        `${nextYear} yılına kalan zaman • Her şey çok güzel olacak ✨`;
+    }
+    setInterval(updateTime, 1000);
+    updateTime();
+
+    /* ===== YENİ YIL DİLEKLERİ ===== */
+    const wishes = [
+      "Yeni yılda en çok senin gülüşünü görmek, elini hiç bırakmadan güzel anılar biriktirmek istiyorum. 💜",
+      "Kış ne kadar soğuk olursa olsun, yan yanayken içimizin hep sıcacık olduğu bir yıl olsun. ❄️",
+      "Gözlerinin hep mutluluktan parladığı, bütün dertlerin geride kaldığı tertemiz bir başlangıç olsun. ✨",
+      "Yeni yıl sana en sevdiğin lilyumlar kadar zarif, huzurlu ve sürprizlerle dolu günler getirsin. 🌸",
+      "Takvimler değişse de sana olan sevgim her geçen gün biraz daha büyüyerek devam edecek. 🖤",
+      "Bu yeni yılda tek bir dileğim var: Hangi ay, hangi gün olursa olsun yine seninle olmak. 🎆"
+    ];
+
+    let wishIdx = 0;
+    const wishText = document.getElementById("wishText");
+    const wishCount = document.getElementById("wishCount");
+
+    function renderWish() {
+      wishText.style.opacity = "0";
+      setTimeout(() => {
+        wishText.textContent = wishes[wishIdx];
+        wishCount.textContent = `✨ ${wishIdx + 1} / ${wishes.length}`;
+        wishText.style.opacity = "1";
+      }, 180);
+    }
+    renderWish();
+
+    document.getElementById("nextWish").addEventListener("click", () => {
+      wishIdx = (wishIdx + 1) % wishes.length;
+      renderWish();
+      launchFirework(window.innerWidth * (0.25 + Math.random() * 0.5), window.innerHeight * (0.18 + Math.random() * 0.25));
+    });
+
+    /* ===== DERİNLİKLİ KAR + HAVAİ FİŞEK CANVAS ===== */
+    const canvas = document.getElementById("winterCanvas");
+    const ctx = canvas.getContext("2d");
+    let w = window.innerWidth;
+    let h = window.innerHeight;
+    let flakes = [];
+    let sparks = [];
+    let heavySnow = false;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initSnow();
+    }
+
+    function initSnow() {
+      const count = Math.min(150, Math.floor((w * h) / 7500));
+      flakes = Array.from({ length: count }, () => {
+        const depth = Math.random(); // 0: uzak, 1: yakın
+        return {
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 0.9 + depth * 2.8,
+          vy: 0.45 + depth * 1.55,
+          vx: (Math.random() - 0.5) * 0.5,
+          sway: Math.random() * Math.PI * 2,
+          alpha: 0.25 + depth * 0.65,
+          tint: depth > 0.75 ? "186,230,253" : "255,255,255"
+        };
+      });
+    }
+
+    // Havai fişek patlatma
+    const fireworkColors = ["#38bdf8", "#a78bfa", "#f472b6", "#fde047", "#ffffff", "#22d3ee"];
+
+    function launchFirework(cx, cy) {
+      const baseColor = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+      const secondColor = fireworkColors[Math.floor(Math.random() * fireworkColors.length)];
+      const count = 34;
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.18;
+        const speed = 1.6 + Math.random() * 3.4;
+        sparks.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: 1.5 + Math.random() * 1.8,
+          alpha: 1,
+          decay: 0.015 + Math.random() * 0.012,
+          color: i % 2 === 0 ? baseColor : secondColor
+        });
+      }
+    }
+
+    document.getElementById("fireworkBtn").addEventListener("click", () => {
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+          launchFirework(
+            w * (0.2 + Math.random() * 0.6),
+            h * (0.14 + Math.random() * 0.34)
+          );
+        }, i * 240);
+      }
+    });
+
+    const snowToggle = document.getElementById("snowToggle");
+    snowToggle.addEventListener("click", () => {
+      heavySnow = !heavySnow;
+      snowToggle.textContent = heavySnow ? "❄️ Sakin Kara Dön" : "🌨️ Karı Hızlandır";
+    });
+
+    // Boş alana tıklayınca havai fişek patlat
+    document.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button") || e.target.closest("a") || e.target.closest(".panel")) return;
+      launchFirework(e.clientX, e.clientY);
+    });
+
+    function animate() {
+      ctx.clearRect(0, 0, w, h);
+      const speedMult = heavySnow ? 2.1 : 1;
+
+      // Kar taneleri
+      for (const f of flakes) {
+        f.sway += 0.018;
+        f.y += f.vy * speedMult;
+        f.x += (f.vx + Math.sin(f.sway) * 0.45) * (heavySnow ? 1.5 : 1);
+
+        if (f.y > h + 8) {
+          f.y = -8;
+          f.x = Math.random() * w;
+        }
+        if (f.x > w + 8) f.x = -8;
+        if (f.x < -8) f.x = w + 8;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${f.tint}, ${f.alpha})`;
+        ctx.fill();
+      }
+
+      // Havai fişek kıvılcımları
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.vx *= 0.985;
+        s.vy = s.vy * 0.985 + 0.045; // hafif yerçekimi
+        s.x += s.vx;
+        s.y += s.vy;
+        s.alpha -= s.decay;
+
+        if (s.alpha <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = s.alpha;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = s.color;
+        ctx.shadowColor = s.color;
+        ctx.shadowBlur = 10;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+    animate();
+
+    // Açılışta hoş geldin havai fişeği
+    setTimeout(() => launchFirework(w * 0.5, h * 0.24), 450);
+  </script>
+</body>
+</html>
