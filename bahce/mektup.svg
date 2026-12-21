@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 178" fill="#fffaf6" stroke="#48283b" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+  <title>Hello Kitty ve küçük mektubu</title>
+  <defs>
+    <linearGradient id="bow" x2=".3" y2="1"><stop stop-color="#ff8eb3"/><stop offset="1" stop-color="#f24776"/></linearGradient>
+    <linearGradient id="white" x2=".18" y2="1"><stop offset=".58" stop-color="#fffdfa"/><stop offset="1" stop-color="#ffdee4"/></linearGradient>
+  </defs>
+  <path d="M64 100C47 107 41 135 43 148Q91 168 146 148C151 127 134 105 119 99" fill="url(#bow)"/>
+  <g transform="rotate(-7 94 73)">
+    <path fill="url(#white)" d="M27 49Q21 24 30 14Q40 9 64 24Q92 17 121 24C143 11 152 9 158 15Q166 25 161 50C176 88 152 112 97 112C38 113 12 91 27 49Z"/>
+    <g fill="#452736" stroke="none">
+      <ellipse cx="57" cy="72" rx="5" ry="7"/>
+      <ellipse cx="131" cy="72" rx="5" ry="7"/>
+      <ellipse cx="48" cy="84" rx="10" ry="5" fill="#ffb5c4"/>
+      <ellipse cx="140" cy="84" rx="10" ry="5" fill="#ffb5c4"/>
+    </g>
+    <path d="M7 67L34 69M10 84L32 80M19 100L39 90M154 69L181 66M154 80L179 84M150 90L170 100" fill="none" stroke-width="4"/>
+    <ellipse cx="94" cy="82" rx="7" ry="5" fill="#ffd56b" stroke-width="3"/>
+    <g fill="url(#bow)" transform="translate(136 34) rotate(22)">
+      <path d="M1-6C-17-28-34-27-34 0C-34 26-20 27 1 7C21 26 36 26 36 0C36-25 22-26 1-6Z"/>
+      <path d="M-9-4C-21-11-23 10-10 6M10-6C21-10 22 9 10 5" fill="none" stroke-width="3"/>
+      <circle r="11.5"/>
+      <path d="M-25-11Q-23-15-19-14M25-12L27-10" stroke="#ffcdd3" stroke-width="3" fill="none"/>
+    </g>
+  </g>
+  <g transform="rotate(6 97 130)">
+    <rect x="57" y="108" width="76" height="48" rx="5" fill="#ffeddd"/>
+    <path d="M58 111L95 134L133 111M58 153L84 128M132 153L106 128" stroke-width="2.7" fill="none" stroke="#c88385"/>
+    <path d="M95 139C86 133 81 127 85 123Q90 119 95 125Q100 119 105 123C109 127 104 133 95 139Z" fill="#f2537c" stroke-width="1.6" stroke="#c43f60"/>
+  </g>
+  <g fill="url(#white)">
+    <ellipse cx="48" cy="119" rx="16" ry="13" transform="rotate(-24 48 119)"/>
+    <ellipse cx="141" cy="121" rx="16" ry="13" transform="rotate(24 141 121)"/>
+    <ellipse cx="59" cy="151" rx="22" ry="18" transform="rotate(28 59 151)"/>
+    <ellipse cx="132" cy="151" rx="22" ry="18" transform="rotate(-28 132 151)"/>
+  </g>
+</svg>

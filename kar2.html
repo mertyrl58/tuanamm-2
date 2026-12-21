@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#251730">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Kalp yakalamaca • Tuana</title>
+  <link rel="stylesheet" href="bahce.css">
+  <link rel="stylesheet" href="kis.css">
+  <script defer src="bahce.js"></script>
+  <script defer src="kis.js"></script>
+</head>
+<body data-scene="winter">
+  <canvas id="winterCanvas" aria-hidden="true"></canvas>
+  <nav class="winter-nav">
+    <a class="winter-back" href="kar.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg>
+      Kışa dön
+    </a>
+    <button class="winter-cta" id="soundBtn" type="button" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9v6h4l6 5V4L6 9Z"/><path class="sound-yes" d="M16 8q4 4 0 8m3-11q6 7 0 14"/><path class="sound-no" d="m16 9 6 6m0-6-6 6"/></svg>
+      <span>Ses açık</span>
+    </button>
+  </nav>
+
+  <main class="winter-game">
+    <header>
+      <h1>Seviyom seni</h1>
+      <p class="winter-label">Mert ♥ Tuana · Kalp yakalamaca</p>
+    </header>
+    <section aria-label="Kalp yakalamaca" class="winter-board">
+      <div class="winter-stats">
+        <div>Süre <strong id="time">30s</strong></div>
+        <div>Puan <strong id="score">0</strong></div>
+        <div>Rekor <strong id="best">0</strong></div>
+        <button id="pauseBtn" type="button" aria-label="Oyunu duraklat" title="Oyunu duraklat" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
+        </button>
+      </div>
+      <div class="winter-timeline" aria-hidden="true"><div id="timeBar"></div></div>
+      <div id="stageWrap">
+        <canvas id="gameCanvas" tabindex="-1" aria-label="Düşen şekillere dokun. Klavyeden oynamak için üzerlerindeki rakamlara bas."></canvas>
+        <div id="slowBadge" role="status">Ağır çekim</div>
+        <section id="overlay" aria-labelledby="ovTitle">
+          <svg class="game-heart" viewBox="0 0 115 80" aria-hidden="true">
+            <defs>
+              <linearGradient id="game-pink" x2="0" y2="1">
+                <stop stop-color="#ffbece"/><stop offset=".5" stop-color="#f981a1"/><stop offset="1" stop-color="#c44972"/>
+              </linearGradient>
+            </defs>
+            <g fill="#ffe2b1">
+              <path d="M16 21q1 11 10 12-9 1-10 12-1-11-10-12 9-1 10-12ZM97 4q0 8 7 9-7 0-7 9-1-9-8-9 7-1 8-9Zm1 39q1 12 11 13-10 1-11 13-1-12-11-13 10-1 11-13Z"/>
+            </g>
+            <path d="M57 71C48 62 25 48 25 30 25 10 47 4 57 21 67 4 89 10 89 30 89 48 66 62 57 71Z" fill="url(#game-pink)" stroke="#ffd6cc" stroke-width="1.25"/>
+            <path d="M33 29q2-11 12-10" fill="none" stroke="#fff8f1" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <h2 id="ovTitle">Hazır mısın, Tuana?</h2>
+          <p id="ovDesc">Düşen kalpleri yakala. Lilyumlara dokunarak hem puan hem de süre kazan.</p>
+          <div id="ovLegend">
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z" fill="#ff83a4"/></svg>
+              +1 puan
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="#ffe3ee"><path id="petal" d="M12 12Q6 7 12 0q6 7 0 12-6 5 0 12 6-7 0-12"/><use href="#petal" transform="rotate(60 12 12)"/><use href="#petal" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="2.8" fill="#f8b858"/></svg>
+              +3 puan, +2 sn
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" stroke="#a4e1ff" stroke-width="1.8" fill="none"><path id="ice-arm" d="M12 2v20M8 4l4 4 4-4M8 20l4-4 4 4"/><use href="#ice-arm" transform="rotate(60 12 12)"/><use href="#ice-arm" transform="rotate(120 12 12)"/></svg>
+              +2 puan, ağır çekim
+            </span>
+          </div>
+          <button type="button" class="winter-cta primary" id="startBtn">Oyuna başla</button>
+        </section>
+      </div>
+    </section>
+    <p id="hintText">Düşen kalplere dokun ve hepsini yakala.</p>
+  </main>
+</body>
+</html>

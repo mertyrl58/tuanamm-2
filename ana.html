@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f153a">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Bizim bahçemiz • Tuana ve Mert</title>
+  <link rel="icon" href="bahce/kalp.svg">
+  <link rel="preload" as="image" href="bahce/gol.webp">
+  <link rel="stylesheet" href="bahce.css">
+  <link rel="stylesheet" href="sevgi.css">
+  <script defer src="bahce.js"></script>
+  <script defer src="giris.js"></script>
+  <script defer src="biz.js"></script>
+</head>
+<body data-scene="home">
+  <header class="toolbar">
+    <div class="monogram" aria-label="Mert ve Tuana"><span>M</span><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 21C9 18 2 14 2 8a5.4 5.4 0 0110-2 5.4 5.4 0 0110 2c0 6-7 10-10 13Z"/></svg><span>T</span></div>
+    <div class="tools">
+      <button id="music" class="tool" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M9 18V6l12-3v12M9 10l12-3"/><ellipse cx="5.7" cy="18" rx="3.3" ry="2.8"/><ellipse cx="17.7" cy="15" rx="3.3" ry="2.8"/></svg><i></i><span>Müziği aç</span></button>
+      <button id="motion" class="tool small" type="button" aria-label="Animasyonları duraklat" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M10 4Q10.3 13 18 13Q10.3 13 10 22Q9.7 13 2 13Q9.7 13 10 4ZM19 2v6m-3-3h6M4 3v4M2 5h4"/></svg></button>
+      <button id="logout" class="tool small" aria-label="Çıkış yap" title="Çıkış yap"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M10 3H5q-2 0-2 2v14q0 2 2 2h5m-1-9h12m-5-5 5 5-5 5"/></svg></button>
+    </div>
+  </header>
+  <main class="home">
+    <section class="hello">
+      <h1 class="heading">Hoş geldin, Tuana’m<svg class="flourish" viewBox="0 0 70 70" aria-hidden="true"><path d="M18 51C16 41 2 12 14 10C25 7 29 28 29 28C38 11 53 8 54 18Q56 34 12 56M39 48Q56 43 63 31"/></svg></h1>
+      <p>“Tekrar” bazen en güzel kelime.</p>
+    </section>
+    <section class="time">
+      <div class="eyebrow"><i></i>17 Haziran 2025’ten beri<i></i></div>
+      <div class="together" role="timer">
+        <div><b id="cDays">00</b><span>Gün</span></div>
+        <div><b id="cHours">00</b><span>Saat</span></div>
+        <div><b id="cMins">00</b><span>Dakika</span></div>
+        <div><b id="cSecs">00</b><span>Saniye</span></div>
+      </div>
+    </section>
+    <article class="paper">
+      <div class="letter-header"><h2><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Günün mektubu</h2><span id="noteBadge"></span></div>
+      <p id="typeBox"></p>
+      <div class="paper-footer">
+        <span class="signed">Mert <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 21C9 18 2 14 2 8a5.4 5.4 0 0110-2 5.4 5.4 0 0110 2c0 6-7 10-10 13Z"/></svg></span>
+        <button id="replay" title="Yeniden yaz" aria-label="Yeniden yaz"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .7 6"/></svg></button>
+        <button id="copy" title="Kopyala" aria-label="Kopyala"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5q0-2-2-2H5Q3 3 3 5v8q0 2 2 2"/></svg></button>
+        <button id="nextNote">Başka not <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </article>
+    <nav class="portals" aria-label="Bahçenin köşeleri">
+      <a href="kalp.html" class="portal"><svg viewBox="0 0 90 70" aria-hidden="true"><defs>
+    <radialGradient id="ruby" cx=".36" cy=".16" r=".85">
+      <stop stop-color="#ffd6de"/><stop offset=".42" stop-color="#ff84a6"/><stop offset=".8" stop-color="#de396d"/><stop offset="1" stop-color="#a0225d"/>
+    </radialGradient>
+  </defs>
+  <g transform="rotate(-9 45 35)">
+    <path d="M45 63C19 47 10 35 14 21C17 8 32 3 45 18C59 2 76 10 77 25C79 39 60 55 45 63" fill="url(#ruby)" stroke="#ffd8d3" stroke-width="1.3"/>
+    <path d="M21 25Q22 17 31 16" fill="none" stroke="#fff4ef" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M24 37h11l5-9 6 17 5-11 3 3h12" fill="none" stroke="#fff6d8" stroke-width="1.9" stroke-linejoin="round"/>
+  </g><path fill="#ffe3b3" d="M12 4Q13 11 18 12Q13 13 12 20Q11 13 6 12Q11 11 12 4M79 44Q80 51 85 52Q80 53 79 60Q78 53 73 52Q78 51 79 44"/></svg><span>Kalp ritmim</span></a>
+      <a href="3.html" class="portal"><svg viewBox="0 0 90 70" aria-hidden="true"><g transform="translate(12 14) rotate(-16 20 22)">
+    <rect width="39" height="47" rx="2" fill="#fff1d5"/><path d="M4 4h31v32H4z" fill="#ce81a7"/><circle cx="13" cy="13" r="5" fill="#ffecd3"/><path d="M4 36V26L18 17l17 13v6" fill="#583764"/>
+  </g>
+  <g transform="translate(36 11) rotate(13 20 23)">
+    <rect width="40" height="48" rx="2" fill="#fffcf6"/><path d="M4 4h32v32H4z" fill="#6663aa"/><path d="M4 24q18-8 32 0v12H4" fill="#fb9caa"/>
+    <path d="M4 33q9-14 20-6l12-9v18H4" fill="#4b305f"/>
+    <path d="M20 26C5 17 16 8 20 15C26 8 35 18 20 26Z" fill="#ffd6c1"/>
+  </g><path fill="#ffe3b3" d="M12 4Q13 11 18 12Q13 13 12 20Q11 13 6 12Q11 11 12 4M79 44Q80 51 85 52Q80 53 79 60Q78 53 73 52Q78 51 79 44"/></svg><span>Anılarımız</span></a>
+      <button id="games" aria-haspopup="dialog" class="portal"><svg viewBox="0 0 90 70" aria-hidden="true"><defs><linearGradient id="pad" x2=".4" y2="1"><stop stop-color="#fff2e7"/><stop offset=".58" stop-color="#ffbacd"/><stop offset="1" stop-color="#d377a4"/></linearGradient></defs>
+  <g transform="rotate(-9 45 35)">
+    <path d="M45 16Q54 8 44 5" fill="none" stroke="#f1bcda" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M29 16Q38 14 45 18Q54 15 61 16C73 16 78 30 80 49C81 63 73 65 66 59L56 49H34L24 59C17 66 8 61 10 49C12 30 16 16 29 16Z" fill="url(#pad)" stroke="#ffd7d7" stroke-width="1.5"/>
+    <path d="M21 32h15m-7.5-7.5v15" stroke="#823f7d" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="57" cy="36" r="3.8" fill="#e24671"/><circle cx="66" cy="27" r="3.8" fill="#9963bc"/>
+    <path d="M45 41C35 34 42 30 45 34Q51 29 50 36Z" fill="#dd4881"/>
+  </g><path fill="#ffe3b3" d="M12 4Q13 11 18 12Q13 13 12 20Q11 13 6 12Q11 11 12 4M79 44Q80 51 85 52Q80 53 79 60Q78 53 73 52Q78 51 79 44"/></svg><span>Oyunlar</span></button>
+      <a href="kar.html" class="portal"><svg viewBox="0 0 90 70" aria-hidden="true"><defs><radialGradient id="orb" cx=".44" cy=".42" r=".6"><stop stop-color="#8460a5"/><stop offset=".72" stop-color="#a291cc"/><stop offset="1" stop-color="#ffcae0"/></radialGradient></defs>
+  <circle cx="45" cy="31" r="26" fill="url(#orb)" stroke="#fff6e0" stroke-width="1.6"/>
+  <path d="M23 25Q28 12 38 11" fill="none" stroke="#fff5ff" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#fff"><circle cx="52" cy="16" r="1.8"/><circle cx="58" cy="28" r="1.4"/><circle cx="30" cy="32" r="1.7"/><circle cx="48" cy="24" r="1.1"/>
+    <path d="M22 42Q40 31 66 45Q47 65 22 42"/></g>
+  <path d="M34 45V32L44 24L54 32V45Z" fill="#72395f"/><path d="M31 34L44 22L57 34" stroke="#fff" stroke-width="3" fill="none"/>
+  <path d="M41 35h6v9h-6Z" fill="#ffce82"/><path d="M29 52H61L66 63H24Z" fill="#df658b" stroke="#ffcea0" stroke-width="2"/><path fill="#ffe3b3" d="M12 4Q13 11 18 12Q13 13 12 20Q11 13 6 12Q11 11 12 4M79 44Q80 51 85 52Q80 53 79 60Q78 53 73 52Q78 51 79 44"/></svg><span>Kış masalı</span></a>
+    </nav>
+    <button class="kitty" id="secretBtn" aria-label="Hello Kitty’nin mektubunu aç" aria-haspopup="dialog" title="Sana bir mektup var!"><img src="bahce/mektup.svg" width="192" height="178" alt="Hello Kitty"></button>
+  </main>
+  <dialog class="letter" id="secretModal" aria-labelledby="secretTitle">
+    <button class="close-note" id="closeModal" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <img src="bahce/mektup.svg" width="114" height="106" alt="Hello Kitty">
+    <h2 id="secretTitle">Tuana’m,</h2>
+    <p>Seni çok seviyorum yavrumm 💜<br><br>Bir gün bu sayfayı yan yana açıp geçen günlere birlikte bakalım. O zaman da diyeceğim şey aynı olacak. İyi ki sen.</p>
+    <div class="signed">Mert <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 21C9 18 2 14 2 8a5.4 5.4 0 0110-2 5.4 5.4 0 0110 2c0 6-7 10-10 13Z"/></svg></div>
+  </dialog>
+  <dialog id="playroom" aria-labelledby="gamesTitle">
+    <button class="close-note" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="gamesTitle">Mini oyunlar</h2>
+    <div class="game-tabs">
+      <button id="btnPairs">Eşini bul</button><button id="btnCatch">Kalbi yakala</button>
+      <button id="btnSentence">Eksik cümle</button><button id="btnJealous">Kıskançlık testi</button>
+    </div>
+    <section id="gameArea"></section>
+    <a class="winter-game-link" href="kar2.html">Karda kalp yakalamaca <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </dialog>
+  <div class="notice" role="status" id="toast"></div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f153a">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Her atışta sen • Tuana</title>
+  <link rel="icon" href="bahce/kalp.svg">
+  <link rel="preload" as="image" href="bahce/gol.webp">
+  <link rel="stylesheet" href="bahce.css">
+  <link rel="stylesheet" href="sevgi.css">
+  <script defer src="bahce.js"></script>
+  <script defer src="giris.js"></script>
+  <script defer src="ritim.js"></script>
+</head>
+<body data-scene="pulse">
+  <header class="toolbar">
+    <a href="ana.html" class="small-btn back"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12h16m-7-7 7 7-7 7"/></svg> Bahçeye dön</a>
+    <button id="soundBtn" class="tool" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M9 18V6l12-3v12M9 10l12-3"/><ellipse cx="5.7" cy="18" rx="3.3" ry="2.8"/><ellipse cx="17.7" cy="15" rx="3.3" ry="2.8"/></svg><span>Kalp sesi kapalı</span></button>
+  </header>
+  <main class="pulse">
+    <h1>Her atışta sen</h1>
+    <button type="button" id="heartZone" aria-label="Hissetmek için kalbe basılı tut" aria-pressed="false">
+      <svg class="orbit" viewBox="0 0 300 300" aria-hidden="true">
+        <circle cx="150" cy="150" r="145" fill="none" stroke="#fed7c4" opacity=".56" stroke-dasharray="1 7" stroke-linecap="round" stroke-width="1.7"/>
+        <circle cx="150" cy="150" r="135" fill="none" stroke="#fdd5bc" opacity=".35" stroke-width="1"/>
+        <g fill="#ffeac1"><path id="spark" d="M0-14Q1-1 11 0Q1 1 0 14Q-1 1-11 0Q-1-1 0-14" transform="translate(150 15)"/>
+          <use href="#spark" transform="rotate(180 150 150)"/>
+          <use href="#spark" transform="rotate(60 150 150)"/>
+          <use href="#spark" transform="rotate(-120 150 150)"/>
+          <circle cx="150" cy="285" r="3" transform="rotate(-64 150 150)"/>
+          <circle cx="150" cy="285" r="3" transform="rotate(116 150 150)"/>
+        </g>
+      </svg>
+      <span id="heartCore">
+        <svg viewBox="0 0 220 205" aria-hidden="true">
+          <defs>
+            <radialGradient id="red" cx=".45" cy=".22" r=".8">
+              <stop stop-color="#ffa2b2"/><stop offset=".48" stop-color="#fc557d"/><stop offset=".84" stop-color="#ab0d46"/><stop offset=".95" stop-color="#fb477a"/><stop offset="1" stop-color="#ffbcc1"/>
+            </radialGradient>
+            <linearGradient id="water" x2=".25" y2="1"><stop stop-color="#fff1d8" stop-opacity=".83"/><stop offset="1" stop-color="#ffb9bf" stop-opacity="0"/></linearGradient>
+            <path id="shape" d="M110 199C109 189 6 131 6 66C6 5 75-14 110 33C146-13 214 5 214 66C214 131 112 188 110 199Z"/>
+          </defs>
+          <use href="#shape" fill="url(#red)" stroke="#ffafbb" stroke-width="2"/>
+          <use href="#shape" transform="translate(110 100) scale(.956 .94) translate(-110 -100)" fill="none" stroke="#ffc9cc" opacity=".46" stroke-width="2"/>
+          <path d="M19 63C26 6 76 5 101 38Q117 60 76 69Q15 89 19 63M119 39C151 4 189 11 201 50Q203 64 166 54Q116 46 119 39" fill="url(#water)"/>
+          <path d="M32 45Q39 30 54 28" fill="none" stroke="#fff6e7" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="29" cy="56" r="3" fill="#fff6e7"/>
+          <path d="M130 158Q196 108 201 68Q199 49 190 66Q175 115 130 158" fill="#ffd8d62b"/>
+        </svg>
+        <span>M <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 21C9 18 2 14 2 8a5.4 5.4 0 0110-2 5.4 5.4 0 0110 2c0 6-7 10-10 13Z"/></svg> T</span>
+      </span>
+    </button>
+    <p id="quote" aria-live="polite"></p>
+    <p id="hintText">Hissetmek için kalbe <b>basılı tut</b>.</p>
+    <section class="monitor" aria-label="Kalp ritmi animasyonu">
+      <div><b id="bpmValue">72</b> BPM <span id="statusText">Sakin ritim</span></div>
+      <canvas id="ecgCanvas" aria-hidden="true"></canvas>
+    </section>
+  </main>
+</body>
+</html>

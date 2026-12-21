@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#251730">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Yeni yıl dileğim • Tuana</title>
+  <link rel="stylesheet" href="bahce.css">
+  <link rel="stylesheet" href="kis.css">
+  <script defer src="bahce.js"></script>
+  <script defer src="kis.js"></script>
+</head>
+<body data-scene="winter">
+  <canvas id="winterCanvas" aria-hidden="true"></canvas>
+  <header class="winter-nav">
+    <a href="ana.html" class="winter-back">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg>
+      Bahçeye dön
+    </a>
+    <div class="winter-clock">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+      <time id="clock">00:00:00</time>
+    </div>
+  </header>
+
+  <main class="winter-home">
+    <div class="keepsake">
+      <button id="snowglobe" type="button" aria-label="Kar küresini salla" title="Kar küresini salla">
+        <svg viewBox="0 0 400 400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="globe-cut"><circle cx="200" cy="181" r="165"/></clipPath>
+            <linearGradient id="globe-sky" x2="0" y2="1">
+              <stop stop-color="#291c51"/><stop offset=".38" stop-color="#825b9c"/>
+              <stop offset=".63" stop-color="#f491af"/><stop offset=".76" stop-color="#ffddc6"/>
+            </linearGradient>
+            <radialGradient id="globe-glass" cx=".5" cy=".47" r=".53">
+              <stop offset=".64" stop-color="#daeaff" stop-opacity="0"/>
+              <stop offset=".87" stop-color="#4d386c" stop-opacity=".16"/>
+              <stop offset=".95" stop-color="#c4d3ff" stop-opacity=".24"/>
+              <stop offset="1" stop-color="#fff5e4" stop-opacity=".8"/>
+            </radialGradient>
+            <linearGradient id="globe-brass">
+              <stop stop-color="#b9694e"/><stop offset=".12" stop-color="#ffc590"/>
+              <stop offset=".3" stop-color="#fff7c9"/><stop offset=".56" stop-color="#d58a64"/>
+              <stop offset=".78" stop-color="#ffdead"/><stop offset=".95" stop-color="#a75e50"/>
+              <stop offset="1" stop-color="#ffb98e"/>
+            </linearGradient>
+            <linearGradient id="globe-base">
+              <stop stop-color="#48233e"/><stop offset=".12" stop-color="#9c465f"/>
+              <stop offset=".2" stop-color="#d27b84"/><stop offset=".32" stop-color="#a24a64"/>
+              <stop offset=".81" stop-color="#652441"/><stop offset=".94" stop-color="#913b55"/>
+              <stop offset="1" stop-color="#4c1f3d"/>
+            </linearGradient>
+            <radialGradient id="globe-snow" cx=".33" cy=".24" r=".77">
+              <stop stop-color="#fffcf7"/><stop offset=".64" stop-color="#ffeced"/>
+              <stop offset="1" stop-color="#b3a1d5"/>
+            </radialGradient>
+            <radialGradient id="globe-window">
+              <stop stop-color="#fffda6"/><stop offset="1" stop-color="#ffae6b"/>
+            </radialGradient>
+            <radialGradient id="globe-lamp">
+              <stop stop-color="#ffe580" stop-opacity=".94"/>
+              <stop offset="1" stop-color="#ffd489" stop-opacity="0"/>
+            </radialGradient>
+            <g id="globe-pine">
+              <path d="M0 0-14 33l7-2-16 27 11-3-18 29 15-3-21 29q35 10 72 0L15 81l15 3-18-29 11 3L7 31l7 2Z" fill="#493562"/>
+              <path d="M0 0-14 30l9-5 5 3 5-5 9 7ZM-7 31l-16 25 14-8 9 5 7-8 16 11L7 31l-7 4ZM-12 56l-18 26 19-9 11 7 9-7 21 9-16-26-15 6ZM-16 83l-20 25 23-9 13 9 12-9 24 9-21-25-16 7Z" fill="#d4c8ec"/>
+              <path d="M0 0-14 30l9-5 5 3L-1 19ZM-7 31l-16 25 14-8 9 5-1-18ZM-12 56l-18 26 19-9 11 7-1-18ZM-16 83l-20 25 23-9 13 9-1-18Z" fill="#fff4f6"/>
+            </g>
+            <path id="globe-glint" d="M0-10Q1-1 8 0 1 1 0 10-1 1-8 0-1-1 0-10" fill="#fff4d0"/>
+            <path id="globe-heart" d="M0 10C-6 5-15-2-10-8Q-5-13 0-6Q5-13 10-8C15-2 6 5 0 10Z" fill="#f46184"/>
+          </defs>
+          <ellipse cx="200" cy="378" rx="139" ry="13" fill="#1d102d" opacity=".29"/>
+          <g clip-path="url(#globe-cut)">
+            <circle cx="200" cy="181" r="165" fill="url(#globe-sky)"/>
+            <circle cx="177" cy="111" r="92" fill="url(#globe-lamp)" opacity=".35"/>
+            <path d="M182 61a19 19 0 1 0 19 25 17 17 0 0 1-19-25Z" fill="#fff4ce"/>
+            <use href="#globe-glint" transform="translate(229 64) scale(.67)"/>
+            <use href="#globe-glint" transform="translate(124 98) scale(.74)"/>
+            <use href="#globe-glint" transform="translate(252 115)"/>
+            <use href="#globe-glint" transform="translate(286 83) scale(.45)"/>
+            <use href="#globe-glint" transform="translate(208 122) scale(.42)"/>
+            <path d="M28 220 76 171l16 6 48-35 31 25 26-14 40 34 39-25 91 60v52H28Z" fill="#ae86b7"/>
+            <path d="m84 182 56-40 31 25 26-14 30 26-30-15-23 12-33-21-23 18-1-5Z" fill="#ffcfde"/>
+            <path d="M28 192q74-20 155 11t192-29v120H28" fill="#876d9d"/>
+            <g opacity=".57">
+              <use href="#globe-pine" transform="translate(77 124) scale(.87)"/>
+              <use href="#globe-pine" transform="translate(171 173) scale(.46)"/>
+              <use href="#globe-pine" transform="translate(282 126) scale(.9)"/>
+              <use href="#globe-pine" transform="translate(332 94) scale(1.24)"/>
+            </g>
+            <!-- Işığı yanan küçük ev -->
+            <path d="M84 226v-41l28-26 29 26v41Z" fill="#c46778"/>
+            <path d="M141 226v-41h29v41Z" fill="#693650"/>
+            <path d="M139 156v-21h12v30" fill="#84435f"/>
+            <path d="M137 135h16" stroke="#ffecf2" stroke-width="5" stroke-linecap="round"/>
+            <path d="M76 186l36-36h34l31 36Z" fill="#662f52"/>
+            <path d="M77 185l35-35 35 35h30l-31-35h-34" stroke-linejoin="round" stroke-linecap="round" stroke="#fff1fb" stroke-width="8" fill="#cebedf"/>
+            <circle cx="112" cy="188" r="28" fill="url(#globe-lamp)"/>
+            <circle cx="112" cy="188" r="10" stroke="#8e4058" stroke-width="2" fill="url(#globe-window)"/>
+            <path d="M102 188h20m-10-10v20" stroke="#b86454" stroke-width="2"/>
+            <path d="M102 226v-15a10 10 0 0 1 20 0v15" fill="#763b57"/>
+            <path d="M86 207h9v11h-9zm43 0h8v11h-8zm19-14h10v12h-10z" fill="url(#globe-window)"/>
+            <use href="#globe-pine" transform="translate(57 132) scale(1.1)"/>
+            <use href="#globe-pine" transform="translate(302 94) scale(1.33)"/>
+            <use href="#globe-pine" transform="translate(348 155) scale(.95)"/>
+            <path d="M16 235q98-35 172 2t205-33v145H16Z" fill="#dacdee"/>
+            <path d="M31 254q105-32 173-13t183-19v127H31Z" fill="#fff3f4"/>
+            <path d="M27 236q96 66 193 36t160-10v89H27Z" fill="#e5dcf7"/>
+            <ellipse cx="207" cy="278" rx="86" ry="11" fill="#c3b1dc"/>
+            <g stroke="#784566" stroke-width="4" fill="none" stroke-linecap="round">
+              <path d="m153 243-30-16-4-15m5 15-13-3m154 17 31-17 7-12m-7 13 14-2"/>
+            </g>
+            <!-- Yan yana iki kardan insan -->
+            <g transform="translate(174 202) rotate(8)">
+              <ellipse cy="41" rx="36" ry="39" fill="url(#globe-snow)"/>
+              <circle cy="43" r="3.4" fill="#523050"/><circle cy="59" r="3.4" fill="#523050"/>
+              <circle r="30" fill="url(#globe-snow)"/>
+              <g fill="#4c2b44"><circle cx="-4" cy="-3" r="2.8"/><circle cx="16" cy="-3" r="2.8"/></g>
+              <ellipse cx="-13" cy="5" rx="6" ry="3.4" fill="#ffa6b4"/>
+              <path d="M7 0 23 4 7 7Q2 4 7 0Z" fill="#ec8845"/>
+              <path d="M-1 12q6 5 13 0" fill="none" stroke="#623354" stroke-width="2" stroke-linecap="round"/>
+              <path d="M-28-16q-4-39 35-34 16 3 19 32Z" fill="#554786"/>
+              <circle cy="-52" r="9" fill="#ffecef"/>
+              <rect x="-31" y="-23" width="61" height="13" rx="6" fill="#8175b8"/>
+              <path d="M-17 25q-15 10-13 34" stroke="#584a88" stroke-width="13" fill="none"/>
+              <path d="M-34 47l10 3m-11 3 10 3" stroke="#afa3e2" stroke-width="2"/>
+              <path d="M-24 20q21 11 48 0" stroke="#8175b8" stroke-width="13" stroke-linecap="round" fill="none"/>
+            </g>
+            <g transform="translate(234 214) rotate(-8) scale(.87)">
+              <ellipse cy="41" rx="36" ry="39" fill="url(#globe-snow)"/>
+              <circle cy="45" r="3.3" fill="#7f354e"/><circle cy="60" r="3.3" fill="#7f354e"/>
+              <circle r="30" fill="url(#globe-snow)"/>
+              <path d="M-21-2q4-5 8 0m14 0q4-5 8 0m-19 14q7 6 13 0" stroke="#532f45" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <ellipse cx="13" cy="5" rx="6" ry="3.4" fill="#ffa6b4"/>
+              <path d="M-5 0-22 4-5 7Q0 4-5 0Z" fill="#ec8845"/>
+              <path d="M-29-16q2-36 33-34 21 2 25 34Z" fill="#cf486a"/>
+              <circle cx="5" cy="-51" r="10" fill="#ffecef"/>
+              <rect x="-31" y="-23" width="62" height="13" rx="6" fill="#ff8ca8"/>
+              <path d="M17 25q15 10 13 34" stroke="#c7305b" stroke-width="13" fill="none"/>
+              <path d="M34 47l-10 3m11 3-10 3" stroke="#ff9fba" stroke-width="2"/>
+              <path d="M-24 20q21 11 48 0" stroke="#ed6486" stroke-width="13" stroke-linecap="round" fill="none"/>
+            </g>
+            <g transform="translate(205 146)"><use href="#globe-heart"/><path d="M-8-4q0-4 4-3" fill="none" stroke="#ffc7d0" stroke-width="2" stroke-linecap="round"/></g>
+            <path d="M58 272q69-15 126 11t154-14v80H58Z" fill="url(#globe-snow)"/>
+            <g id="flurry" fill="#fff"></g>
+            <circle cx="200" cy="181" r="165" fill="url(#globe-glass)"/>
+            <path d="M64 141Q89 55 178 39Q108 66 82 147Q66 164 64 141Z" fill="#fff9f8" opacity=".27"/>
+            <path d="M91 99q20-31 50-42M72 134l4-10" stroke="#fff" stroke-linecap="round" stroke-width="5" fill="none" opacity=".67"/>
+            <path d="M332 108q47 91-25 168 53-73 25-168" fill="#fffeff" opacity=".6"/>
+          </g>
+          <circle cx="200" cy="181" r="165" fill="none" stroke="#fff7f4" stroke-width="2" opacity=".68"/>
+          <use href="#globe-glint" transform="translate(68 86) scale(1.72)"/>
+          <use href="#globe-glint" transform="translate(37 111) scale(.78)"/>
+          <use href="#globe-glint" transform="translate(361 238) scale(1.5)"/>
+          <use href="#globe-glint" transform="translate(379 209) scale(.65)"/>
+          <path d="M101 316Q200 300 299 316l13 51q-112 21-224 0Z" fill="url(#globe-base)"/>
+          <ellipse cx="200" cy="316" rx="103" ry="12" fill="url(#globe-brass)"/>
+          <path d="M95 324Q200 346 305 324M90 361q110 21 220 0" stroke="#ffd3a3" stroke-width="1.7" fill="none"/>
+          <path d="M91 362Q200 385 309 362Q325 362 321 374Q200 400 79 374Q75 362 91 362Z" fill="url(#globe-brass)"/>
+          <ellipse cx="200" cy="352" rx="57" ry="17" fill="url(#globe-brass)"/>
+          <ellipse cx="200" cy="352" rx="52" ry="14" fill="none" stroke="#9b5c51" stroke-width=".9"/>
+          <text x="200" y="359" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="#74324b">M  ♥  T</text>
+        </svg>
+      </button>
+      <span class="globe-hint">Küreyi salla</span>
+    </div>
+
+    <section class="winter-greeting">
+      <h1 id="heroTitle">Mutlu yıllar, <em>Tuana</em></h1>
+      <p class="winter-lead">Kar yağıyor, zaman akıyor… Yeni yılın her günü sana huzur, gülüş ve birlikte geçireceğimiz en güzel anıları getirsin.</p>
+      <h2 class="winter-label" id="targetLabel">Yeni yıla kalan zaman</h2>
+      <div class="winter-countdown" id="countdown" role="timer" aria-labelledby="targetLabel">
+        <div><strong id="cdDays">00</strong> gün</div>
+        <div><strong id="cdHours">00</strong> saat</div>
+        <div><strong id="cdMins">00</strong> dakika</div>
+        <div><strong id="cdSecs">00</strong> saniye</div>
+      </div>
+      <p id="celebration" hidden>Her şey çok güzel olacak.</p>
+      <div class="winter-actions">
+        <button type="button" class="winter-cta primary" id="fireworkBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Zm8-3q0 4 4 5-4 1-4 5 0-4-4-5 4-1 4-5Z"/></svg>
+          Gökyüzünü aydınlat
+        </button>
+        <button type="button" class="winter-cta" id="snowToggle" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="ice-arm" d="M12 2v20M8 4l4 4 4-4M8 20l4-4 4 4"/><use href="#ice-arm" transform="rotate(60 12 12)"/><use href="#ice-arm" transform="rotate(120 12 12)"/></svg>
+          <span>Karı hızlandır</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="winter-wish" aria-label="Yeni yıl dilekleri">
+      <div class="wish-head">
+        <h2>Yeni yıl dileğim</h2>
+        <span id="wishCount"></span>
+      </div>
+      <p id="wishText" aria-live="polite" aria-atomic="true"></p>
+      <button class="winter-cta" id="nextWish" type="button">
+        Yeni dilek aç
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 7 7-7 7M3 12h18"/></svg>
+      </button>
+    </section>
+
+    <a class="game-link" href="kar2.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg>
+      Kalp yakalamaca oyna
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </a>
+    <p class="winter-tip">Havai fişekler için gökyüzüne dokun.</p>
+  </main>
+</body>
+</html>

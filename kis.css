@@ -1,0 +1,424 @@
+/* İki kış sayfasının ortak çerçevesi */
+body[data-scene="winter"] {
+  --frost: #eee6fc;
+  --glass: rgba(38, 19, 54, .75);
+  --blush: #ffc1d5;
+  --gold: #ffe0b4;
+  --shadow: 0 2px 10px #210e2dcc, 0 0 32px #12092199;
+  padding: max(env(safe-area-inset-top), 12px) max(env(safe-area-inset-right), 16px) max(env(safe-area-inset-bottom), 18px) max(env(safe-area-inset-left), 16px);
+  -webkit-tap-highlight-color: transparent;
+}
+#winterCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.winter-nav, .winter-home, .winter-game {
+  position: relative;
+  z-index: 1;
+  text-shadow: var(--shadow);
+}
+.winter-home [hidden], .winter-game [hidden] {display:none !important}
+.winter-home :is(h1,h2,p), .winter-game :is(h1,h2,p) {margin:0}
+.winter-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1150px, 95%);
+  margin: 0 auto;
+  font-weight: 600;
+  font-size: 14px;
+}
+.winter-nav svg, .winter-cta svg, .game-link svg, #pauseBtn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.winter-clock, .winter-back, .winter-cta, .game-link, #pauseBtn {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  text-decoration: none;
+  transition: background-color .2s, color .2s, transform .2s;
+}
+.winter-clock {
+  color: var(--frost);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .08em;
+}
+.winter-clock svg, .game-link svg:first-child {color:var(--blush)}
+.winter-cta, #pauseBtn, #snowglobe {
+  cursor: pointer;
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.winter-cta {
+  font-size: 14px;
+  font-weight: 700;
+  padding-inline: 19px;
+  background: rgba(65, 35, 76, .6);
+  border: 1px solid #ffe8f355;
+  border-radius: 99px;
+  white-space: nowrap;
+  text-shadow: none;
+  box-shadow: inset 0 1px #ffffff12;
+}
+.winter-cta.primary {
+  background: linear-gradient(125deg, #ffdae0, var(--blush) 50%, #ffaec9);
+  color: #421d3a;
+  border-color: #ffdee8aa;
+  box-shadow: 0 4px 24px #df699a36, inset 0 1px #fffe;
+}
+.winter-nav :focus-visible, .winter-home :focus-visible, .winter-game :focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .winter-cta:hover:not(:disabled), .game-link:hover, .winter-back:hover { transform: translateY(-2px) }
+  .winter-cta:hover:not(.primary), #pauseBtn:hover:not(:disabled) {background-color:#6b3d71}
+  .winter-cta.primary:hover {filter:brightness(1.07)}
+  .game-link:hover, .winter-back:hover {color:var(--blush)}
+}
+.winter-cta:active, #snowglobe:active {transform:scale(.97)}
+
+/* Kış bahçesi */
+.winter-home {
+  width: min(940px, 93%);
+  margin: 0 auto;
+  min-height: calc(100svh - 85px);
+  display: grid;
+  justify-items: center;
+  grid-template-columns: minmax(0, 1.23fr) minmax(0, 1fr);
+  grid-template-areas: "greeting globe" "wish wish" "play play" "tip tip";
+  align-items: center;
+  align-content: center;
+  text-align: center;
+  padding-top: 8px;
+}
+.keepsake {
+  grid-area: globe;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--frost);
+}
+#snowglobe {
+  display: block;
+  position: relative;
+  width: min(35vw, 48svh, 415px);
+  min-width: 240px;
+  transform-origin: 50% 91%;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 30px #e4d6ff30);
+}
+#snowglobe svg {display: block; width: 100%; text-shadow:none}
+.globe-hint, .winter-tip, #hintText {
+  font-size: 13px;
+  color: var(--frost);
+  line-height: 1.55;
+}
+.globe-hint {margin-top:3px; font-size:12px; letter-spacing:.05em}
+.winter-greeting {
+  grid-area: greeting;
+  width: 100%;
+  position: relative;
+  padding: 14px 0;
+}
+.winter-greeting::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  inset: -12% -10%;
+  background: radial-gradient(ellipse, #25102f8c, #20112d36 56%, transparent 72%);
+}
+.winter-greeting h1 {
+  font: 600 clamp(44px, 4.6vw, 65px) / 1.12 var(--serif);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.winter-greeting h1 em {
+  display: inline-block;
+  color: var(--blush);
+  font: 400 1.18em / 1.1 var(--script);
+  letter-spacing: 0;
+  transform: rotate(-4deg);
+}
+.winter-greeting .winter-lead {
+  font-size: 15px;
+  line-height: 1.68;
+  color: var(--frost);
+  width: min(435px, 98%);
+  text-wrap: pretty;
+  margin: 14px auto 0;
+}
+.winter-label {
+  font: 700 11px / 1.45 var(--sans);
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: .19em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.winter-label::before, .winter-label::after {
+  content:"";
+  width: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffe0b4ad);
+}
+.winter-label::after {transform:scaleX(-1)}
+#targetLabel {margin-top: clamp(20px, 3.6svh, 35px)}
+.winter-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(430px, 100%);
+  margin: 9px auto 0;
+  color: var(--frost);
+  font-size: 13px;
+  font-weight: 600;
+}
+.winter-countdown > div {position:relative}
+.winter-countdown > div + div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 42%;
+  width: 4px;
+  height: 4px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: #ffcfdebb;
+  box-shadow: 0 0 10px #ffcfde66;
+}
+.winter-countdown strong, #celebration {
+  display: block;
+  font: 600 clamp(40px, 4.5vw, 55px) / 1.05 var(--serif);
+  font-variant-numeric: tabular-nums lining-nums;
+  color: #fffbf6;
+}
+#celebration {font-size:clamp(32px, 4vw, 41px); margin-top:20px}
+.winter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: clamp(19px, 3.4svh, 31px);
+}
+.winter-wish {
+  grid-area: wish;
+  width: min(780px, 100%);
+  position: relative;
+  margin-top: clamp(19px, 3.7svh, 42px);
+  padding: 20px clamp(24px,3vw,36px);
+  background: linear-gradient(125deg, #412744de, #241632e8);
+  border: 1px solid #ffdce74d;
+  border-radius: 24px;
+  box-shadow: 0 12px 40px #11051933, inset 0 1px 2px #ffe5f008;
+  -webkit-backdrop-filter: blur(17px);
+  backdrop-filter: blur(17px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "heading next" "text next";
+  align-items: center;
+  gap: 5px 28px;
+  text-align: left;
+  text-shadow: none;
+}
+.winter-wish::before, .winter-wish::after {
+  content: "";
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  transform: translate(-50%, -50%);
+  background: var(--gold);
+  clip-path: polygon(50% 0,60% 38%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 38%);
+}
+.winter-wish::before {top:0; left:14%}
+.winter-wish::after {top:100%; left:86%}
+.wish-head {
+  grid-area: heading;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.wish-head h2 {font:600 28px / 1.13 var(--serif); color:var(--blush)}
+#wishCount {font-variant-numeric: tabular-nums; font-size:12px; color:var(--frost)}
+#wishText {grid-area:text; line-height:1.65; font-size:15px; max-width:510px; min-height:3.3em; text-wrap:pretty}
+#nextWish {grid-area:next; justify-self:center}
+.game-link {grid-area:play; margin:18px 0 2px; font-size:15px; font-weight:700}
+.game-link svg:first-child {fill:#ff99bf38}
+.game-link svg:last-child {width:15px}
+.winter-tip {grid-area:tip; opacity:.88; font-size:12px}
+
+/* Kalp yakalamaca */
+.winter-game {
+  width: min(620px, 100%);
+  margin: 0 auto;
+  min-height: calc(100svh - 85px);
+  display: grid;
+  align-content: center;
+  gap: 15px;
+  text-align: center;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.winter-game h1 {font:400 clamp(45px, 7.1svh, 70px) / 1.2 var(--script); color:var(--blush)}
+.winter-game .winter-label {margin-top:3px; font-size:10px; gap:10px}
+#soundBtn[aria-pressed="true"] .sound-no, #soundBtn[aria-pressed="false"] .sound-yes {display:none}
+.winter-board {
+  overflow:hidden;
+  border: 1px solid #ffebfa47;
+  background:var(--glass);
+  border-radius:25px;
+  box-shadow: 0 12px 36px #11051938;
+}
+.winter-stats {
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto;
+  align-items:center;
+  font-size:13px;
+  color:var(--frost);
+}
+.winter-stats strong {
+  display: inline-block;
+  vertical-align:middle;
+  font-weight:700;
+  font-size:22px;
+  margin-left:6px;
+  font-variant-numeric:tabular-nums;
+}
+#score {color:var(--blush)}
+#best {color:var(--gold)}
+#pauseBtn {color:var(--frost); border-radius:50%; width:44px}
+#pauseBtn:disabled {opacity:.33; cursor:default}
+.winter-timeline {height:4px; background:#ffffff12}
+#timeBar {height:100%; background:linear-gradient(90deg,#bde5ff,#dcb2ff,#ffaec8); transform-origin:left center}
+#stageWrap {
+  position:relative;
+  height:clamp(340px, 58svh, 540px);
+  background: radial-gradient(ellipse at 50% 85%, #6d3e6a62, #22122aa8 85%);
+}
+#gameCanvas {display:block; width:100%; height:100%; touch-action:none; cursor:crosshair; outline:none}
+#gameCanvas:focus-visible {outline:none}
+#slowBadge {
+  position:absolute;
+  top:15px;
+  left:50%;
+  transform:translateX(-50%);
+  opacity:0;
+  pointer-events:none;
+  font-size:12px;
+  color:#c8ecff;
+  background:#473573ba;
+  border:1px solid #c8ecff6b;
+  border-radius:30px;
+  padding:6px 14px;
+}
+#slowBadge.show {opacity:1}
+#overlay {
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+  overflow:auto;
+  background:radial-gradient(ellipse at center, #361e45e8, #281533be);
+}
+#overlay.hidden {display:none}
+#overlay .game-heart {width:clamp(72px, 12svh, 115px); flex-shrink:0; filter:drop-shadow(0 0 28px #ff98be61)}
+#ovTitle {font:600 clamp(30px, 5.5vw, 40px) / 1.12 var(--serif); margin:10px 0}
+#ovDesc {font-size:15px; line-height:1.55; max-width:380px; color:var(--frost); text-wrap:balance}
+#ovLegend {display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:7px 16px; font-size:13px; margin:20px auto 28px}
+#ovLegend span {display:inline-flex; align-items:center; gap:6px}
+#ovLegend svg {width:18px; height:18px}
+#startBtn {min-width:190px; min-height:48px; font-size:15px}
+#hintText {font-size:13px; text-wrap:balance}
+
+@media (max-width:970px) {
+  .winter-home {width:98%}
+  .winter-actions .winter-cta {font-size:13px; padding-inline:13px; gap:7px}
+}
+@media (max-width:760px) {
+  .winter-nav {width:100%}
+  .winter-home {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "globe" "greeting" "wish" "play" "tip";
+    width:min(490px,100%);
+    padding-top:0;
+  }
+  #snowglobe {width:clamp(152px, 23svh, 214px); min-width:0}
+  .globe-hint {margin-top:0; font-size:11px}
+  .winter-greeting {padding:12px 0 0}
+  .winter-greeting::before {inset:-12% -12px}
+  .winter-greeting h1 {font-size:clamp(32px, 8.8vw, 50px)}
+  .winter-greeting .winter-lead {margin-top:8px; font-size:14px; line-height:1.55}
+  #targetLabel {margin-top:18px; font-size:10px}
+  .winter-countdown {margin-top:6px}
+  .winter-countdown strong {font-size:clamp(35px, 9vw, 46px)}
+  .winter-actions {margin-top:18px; gap:8px}
+  .winter-wish {
+    grid-template-columns:1fr;
+    grid-template-areas:"heading" "text" "next";
+    text-align:center;
+    padding:19px;
+    gap:8px;
+    margin-top:24px;
+  }
+  .wish-head {justify-content:center}
+  #wishText {font-size:14px; min-height:4.95em}
+  #nextWish {margin-top:4px}
+}
+@media (max-width:520px) {
+  .winter-game {gap:12px}
+  .winter-game .winter-label {letter-spacing:.11em}
+  .winter-game .winter-label::before, .winter-game .winter-label::after {width:16px}
+  .winter-stats {padding:9px 11px; font-size:12px}
+  .winter-stats strong {display:block; margin:0; font-size:20px}
+  .winter-nav {font-size:13px}
+  #soundBtn {font-size:13px; padding-inline:14px}
+  #ovLegend {column-gap:11px; font-size:12px}
+  #ovDesc {font-size:14px}
+}
+@media (max-width:370px) {
+  .winter-actions .winter-cta {padding-inline:11px; font-size:12px}
+  .winter-actions svg {display:none}
+  .winter-wish {padding-inline:14px}
+}
+@media (max-height:655px) {
+  .winter-game {gap:8px}
+  .winter-game h1 {font-size:38px}
+  #stageWrap {height:clamp(330px, 54svh, 380px)}
+  #ovLegend {margin:12px auto 18px}
+  #overlay .game-heart {width:62px}
+}
+@media (max-height:490px) and (orientation:landscape) {
+  .winter-game header, .winter-game #hintText {display:none}
+  .winter-game {width:min(710px, 100%)}
+  #stageWrap {height:max(205px, calc(100svh - 150px))}
+  .winter-stats {padding:1px 14px}
+  #overlay {padding:8px}
+  #overlay .game-heart {display:none}
+  #ovTitle {margin:0 0 5px; font-size:27px}
+  #ovDesc {max-width:95%; font-size:13px}
+  #ovLegend {margin:7px auto 12px; font-size:12px}
+  #startBtn {min-height:44px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .winter-nav *, .winter-home *, .winter-game * {transition:none}
+}
+html[data-still] :is(.winter-nav,.winter-home,.winter-game) * {transition:none}
