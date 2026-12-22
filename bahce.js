@@ -1,4 +1,4 @@
-(() => {
+Bahcem.bahce = function(scope) {
   'use strict';
   const root = document.documentElement;
   const scene = document.createElement('div');
@@ -6,6 +6,7 @@
   scene.setAttribute('aria-hidden', 'true');
   scene.innerHTML = `
     <div class="lake"></div>
+    <div class="daybreak"><i></i></div>
     <div class="flare"></div>
     <svg class="moon" viewBox="0 0 110 110">
       <defs><linearGradient id="moonlight" x2=".7" y2="1">
@@ -23,6 +24,15 @@
     <div class="mist"></div>
     <canvas class="sky-motes"></canvas>`;
   document.body.prepend(scene);
+  function skyTime() {
+    const clock = new Date();
+    const hour = clock.getHours()+clock.getMinutes()/60;
+    const phase = hour < 6 || hour >= 20 ? 'gece' : hour < 8 ? 'sabah' : hour < 17 ? 'gunduz' : 'aksam';
+    scene.dataset.sky=phase;
+    return phase;
+  }
+  skyTime();
+  scope.interval(skyTime,30000);
   if (!document.querySelector('link[rel=icon]')) {
     const link = document.createElement('link');
     link.rel = 'icon'; link.href = 'bahce/kalp.svg';
@@ -62,7 +72,7 @@
     write('tuana_motion', motion);
     changeMotion();
   });
-  prefersStill.addEventListener?.('change', changeMotion);
+  scope.on(prefersStill,'change',changeMotion);
 
   const canvas = scene.querySelector('canvas');
   const ctx = canvas.getContext('2d');
@@ -93,8 +103,8 @@
   const petalLight = ctx.createLinearGradient(-7,-4,6,5);
   petalLight.addColorStop(0,'#ff90bf');petalLight.addColorStop(.58,'#ffcede');petalLight.addColorStop(1,'#e57aaa');
   function draw(ms,force=false) {
-    if (!still) frame = requestAnimationFrame(draw);
-    if (!force && ms-last < 32) return;
+    if (!still) frame = scope.animate(draw);
+    if (!force && (ms-last < 32 || document.body.classList.contains('in-room'))) return;
     last=ms;
     const t = ms/1000;
     ctx.clearRect(0,0,width,height);
@@ -131,7 +141,7 @@
     }
     ctx.globalAlpha=1;
   }
-  window.addEventListener('resize',resize);
+  scope.on(window,'resize',resize);
   resize();
 
   function burst(x, y, count=13) {
@@ -151,76 +161,8 @@
       animation.onfinish=()=>spark.remove();
     }
   }
-  window.bahce = {read,write,burst,get still(){return still;}};
-  const music = document.getElementById('music');
+  window.bahce = {read,write,burst,skyTime,get still(){return still;}};
   if (!window.AudioContext && !window.webkitAudioContext) {
-    music?.remove();
     document.getElementById('soundBtn')?.setAttribute('hidden','');
-    return;
   }
-  if (!music) return;
-  // Yumuşak müzik kutusu. Ses yalnızca dinleyenin seçiminden sonra başlar.
-  let audio, bus, echo, timer, index=0, next=0;
-  const bars = [
-    [50,57,62,66,69,76,74,69], [45,52,61,64,69,73,76,73],
-    [47,54,62,66,71,74,73,69], [43,50,59,62,66,71,69,66],
-    [50,57,62,69,74,78,76,74], [42,49,61,66,69,73,69,66],
-    [43,50,59,62,67,71,69,67], [45,52,61,64,69,73,71,69],
-    [47,54,62,66,71,78,81,78], [45,52,61,64,69,76,78,73],
-    [43,50,59,62,67,74,71,69], [50,57,62,66,69,76,74,66],
-    [40,47,59,64,67,71,74,71], [42,49,57,62,66,69,73,69],
-    [43,50,59,62,67,71,69,64], [45,52,61,64,69,73,76,69]
-  ];
-  function bell(midi, at, volume) {
-    const hz=440*2**((midi-69)/12);
-    for(const [factor,mix,tail] of [[1,1,3.4],[2,.22,1.15],[3.002,.075,.7]]) {
-      const tone=audio.createOscillator(), env=audio.createGain();
-      tone.frequency.value=hz*factor;
-      env.gain.setValueAtTime(.0001,at);
-      env.gain.exponentialRampToValueAtTime(volume*mix,at+.028);
-      env.gain.exponentialRampToValueAtTime(.0001,at+tail);
-      tone.connect(env).connect(bus);tone.start(at);tone.stop(at+tail+.02);
-    }
-  }
-  function schedule(){
-    if (audio.state !== 'running') return;
-    if(next<audio.currentTime) next=audio.currentTime+.035;
-    while(next < audio.currentTime+.55) {
-      const row = bars[Math.floor(index / 8) % bars.length], pos = index % 8;
-      if(pos===0) bell(row[4],next+.018,.039);
-      bell(row[pos],next,pos<4?.054:.073);
-      next += pos%2 ? .305 : .36;index++;
-    }
-  }
-  function label(active) {
-    music.setAttribute('aria-pressed',String(active));
-    music.querySelector('span').textContent=active?'Müziği kapat':'Müziği aç';
-  }
-  async function play() {
-    try {
-      if (!audio) {
-        audio = new (window.AudioContext || window.webkitAudioContext)();
-        bus=audio.createGain(); bus.gain.value=.66;
-        echo=audio.createDelay(); echo.delayTime.value=.335;
-        const low=audio.createGain(); low.gain.value=.19;
-        bus.connect(audio.destination); bus.connect(echo).connect(low).connect(audio.destination);
-      }
-      await audio.resume();
-      if (audio.state !== 'running') return;
-      label(true);schedule();clearInterval(timer);timer=setInterval(schedule,200);
-    } catch { music.querySelector('span').textContent='Ses açılamadı'; }
-  }
-  function stop() {
-    clearInterval(timer); if (audio?.state==='running') audio.suspend().catch(()=>{}); label(false);
-  }
-  music.addEventListener('click', () => {
-    if (music.getAttribute('aria-pressed')==='true') stop(); else play();
-  });
-  document.addEventListener('visibilitychange',()=>{
-    if(!audio || music.getAttribute('aria-pressed')!=='true') return;
-    if(document.hidden) audio.suspend().catch(()=>{}); else audio.resume().catch(()=>{});
-  });
-  window.addEventListener('pagehide',stop);
-})();
-
-
+};

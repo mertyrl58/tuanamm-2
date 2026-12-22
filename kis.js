@@ -1,4 +1,4 @@
-(() => {
+Bahcem.kis = function(scope) {
   'use strict';
 
   const el = id => document.getElementById(id);
@@ -53,7 +53,7 @@
     if (fixed) {
       drawSky(0);
       clearTimeout(burst.hide);
-      burst.hide = setTimeout(() => {
+      burst.hide = scope.timeout(() => {
         sparks.length = 0;
         drawSky(0);
       }, 950);
@@ -119,7 +119,7 @@
       drawSky(Math.min((now - lastSky) / 1000, .05));
       lastSky = now;
     }
-    frame = requestAnimationFrame(skyLoop);
+    frame = scope.animate(skyLoop);
   }
 
   function restartSky() {
@@ -130,14 +130,16 @@
     if (toggle) toggle.hidden = still();
     if (!still() && !document.hidden) {
       lastSky = performance.now();
-      frame = requestAnimationFrame(skyLoop);
+      frame = scope.animate(skyLoop);
     }
   }
 
-  addEventListener('resize', resizeSky);
-  document.addEventListener('visibilitychange', restartSky);
-  reduced.addEventListener('change', restartSky);
-  new MutationObserver(restartSky).observe(document.documentElement, {
+  scope.on(window,'resize', resizeSky);
+  scope.on(document,'visibilitychange', restartSky);
+  scope.on(reduced,'change', restartSky);
+  const observer=new MutationObserver(restartSky);
+  scope.cleanup(()=>observer.disconnect());
+  observer.observe(document.documentElement, {
     attributes: true, attributeFilter: ['data-still']
   });
   resizeSky();
@@ -147,8 +149,8 @@
   function setupNewYear() {
     function celebrate() {
       burst(w * .22, h * .22);
-      setTimeout(() => burst(w * .76, h * .27), 240);
-      setTimeout(() => burst(w * .5, h * .19, true), 520);
+      scope.timeout(() => burst(w * .76, h * .27), 240);
+      scope.timeout(() => burst(w * .5, h * .19, true), 520);
     }
 
     const pad = n => String(n).padStart(2, '0');
@@ -171,8 +173,8 @@
       previousYear = year;
     }
     updateTime();
-    setInterval(updateTime, 1000);
-    document.addEventListener('visibilitychange', updateTime);
+    scope.interval(updateTime, 1000);
+    scope.on(document,'visibilitychange', updateTime);
 
     const wishes = [
       'Yeni yılda en çok senin gülüşünü görmek, elini hiç bırakmadan güzel anılar biriktirmek istiyorum.',
@@ -201,7 +203,7 @@
       e.currentTarget.setAttribute('aria-pressed', String(heavy));
       e.currentTarget.querySelector('span').textContent = heavy ? 'Karı yavaşlat' : 'Karı hızlandır';
     });
-    document.addEventListener('click', e => {
+    scope.on(document,'click', e => {
       if (!e.target.closest('button, a, .winter-wish')) burst(e.clientX, e.clientY);
     });
 
@@ -238,13 +240,14 @@
         ], { duration: 1200 + Math.random() * 2200, easing: 'ease-out' });
       }
     });
-    if (!still()) setTimeout(() => burst(w * .18, h * .2), 460);
+    if (!still()) scope.timeout(() => burst(w * .18, h * .2), 460);
   }
 
   function setupGame() {
     // Ses ancak ziyaretçi oyuna dokunduğunda açılır.
     let soundOn = true;
     let audioCtx = null;
+    scope.cleanup(()=>audioCtx?.close().catch(()=>{}));
     const soundBtn = document.getElementById("soundBtn");
 
     function ensureAudio() {
@@ -525,7 +528,7 @@
       checkHit((e.clientX - rect.left) * gw / rect.width, (e.clientY - rect.top) * gh / rect.height);
     });
 
-    document.addEventListener('keydown', e => {
+    scope.on(document,'keydown', e => {
       if (!gameActive || e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
       if (e.key === 'Escape') pauseGame();
       if (keys.includes(e.key)) {
@@ -548,8 +551,8 @@
       startBtn.focus({ preventScroll: true });
     }
     pauseBtn.addEventListener('click', pauseGame);
-    document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
-    addEventListener('pagehide', pauseGame);
+    scope.on(document,'visibilitychange', () => { if (document.hidden) pauseGame(); });
+    scope.on(window,'pagehide', pauseGame);
 
     function startGame(event) {
       if (soundOn) ensureAudio();
@@ -575,7 +578,7 @@
       hintText.textContent = keyboard ? 'Şekillere tıkla ya da yanlarındaki rakama bas.' : 'Lilyumları kaçırma, her biri 3 puan ve 2 saniye kazandırır.';
       gCanvas.focus({preventScroll:true});
       lastTime = performance.now();
-      gameFrame = requestAnimationFrame(loop);
+      gameFrame = scope.animate(loop);
     }
 
     function endGame() {
@@ -703,9 +706,9 @@
         gCtx.restore();
       }
 
-      gameFrame = requestAnimationFrame(loop);
+      gameFrame = scope.animate(loop);
     }
-    addEventListener('resize', resizeGame);
+    scope.on(window,'resize', resizeGame);
     resizeGame();
   }
-})();
+};

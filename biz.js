@@ -1,4 +1,4 @@
-(() => {
+Bahcem.biz = function(scope) {
   'use strict';
   const id = key=>document.getElementById(key);
   const pad = n => String(n).padStart(2, '0');
@@ -56,7 +56,7 @@
   const toast = text => {
     id('toast').textContent=text;
     clearTimeout(noticeTimer);
-    noticeTimer=setTimeout(()=>{ id('toast').textContent=''; },2100);
+    noticeTimer=scope.timeout(()=>{ id('toast').textContent=''; },2100);
   };
   function letter() {
     const text=message();
@@ -71,7 +71,7 @@
     const parts=Array.from(text);
     let i=0;
     p.textContent='';
-    typing=setInterval(()=>{
+    typing=scope.interval(()=>{
       p.textContent+=parts[i++];
       if(i===parts.length)clearInterval(typing);
     },18);
@@ -87,8 +87,9 @@
       letter();
     }
   }
-  tick();setInterval(tick,1000);
+  tick();scope.interval(tick,1000);
   document.fonts.ready.then(()=>{
+    if(scope.signal.aborted)return;
     letter();
     if (special) {
       const rect = id('noteBadge').getBoundingClientRect();
@@ -118,8 +119,8 @@
       toast('Notu seçtim, şimdi kopyalayabilirsin.');
     }
   };
-  document.addEventListener('click', e=>{
-    if(!e.target.closest('button,a,dialog,.paper') && !window.getSelection().toString()) bahce.burst(e.clientX,e.clientY,6);
+  scope.on(document,'click', e=>{
+    if(!document.body.classList.contains('flowers') && !e.target.closest('button,a,dialog,.paper') && !window.getSelection().toString()) bahce.burst(e.clientX,e.clientY,6);
   });
   const games=id('playroom'), area=id('gameArea'), tabs=games.querySelectorAll('.game-tabs button');
   let timer,flip;
@@ -176,7 +177,7 @@
           }
         } else {
           busy=true;
-          flip=setTimeout(()=>{
+          flip=scope.timeout(()=>{
             back();
             prev.className='';prev.textContent='?';prev.setAttribute('aria-label','Kapalı kart');busy=false;
           },710);
@@ -192,7 +193,7 @@
       const dy=(Math.random()-.5)*(stage.clientHeight-62);
       heart.style.transform='translate('+dx+'px,'+dy+'px)';
     }
-    if(!bahce.still) timer=setInterval(move,720);
+    if(!bahce.still) timer=scope.interval(move,720);
     heart.onclick=()=>{
       clearInterval(timer);shine(heart);
       heart.style.transform='scale(1.25)';
@@ -224,6 +225,4 @@
     games.showModal();
     id('btnPairs').click();
   };
-})();
-
-
+};

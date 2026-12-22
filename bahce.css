@@ -48,6 +48,23 @@ button, a {touch-action:manipulation;}
   background:radial-gradient(#f8986329, #f2ae840c 35%, transparent 70%); transform:translate(50%,-50%);
 }
 #scenery .sky-motes {width:100%;height:100%; inset:0;}
+/* Gölü ve çiçekleri koruyarak gün ışığını manzaraya karıştır. */
+#scenery .daybreak {inset:0;opacity:0;transition:opacity 3s;pointer-events:none}
+body:is([data-scene=home],[data-scene=gate]):not(.flowers) #scenery:not([data-sky=gece]) .daybreak {
+  opacity:1;background:radial-gradient(ellipse 44% 67% at 50% 41%,#30143699,transparent),
+    linear-gradient(180deg,var(--dawn),var(--light) 54%,transparent 70%,#ff917d20);
+}
+#scenery[data-sky=gunduz] {--dawn:#4778b8;--light:#d39acb9c}
+#scenery[data-sky=sabah] {--dawn:#725f9e;--light:#ffb291bc}
+#scenery[data-sky=aksam] {--dawn:#542c75;--light:#f97860bf}
+body:is([data-scene=home],[data-scene=gate]):not(.flowers) #scenery:not([data-sky=gece]) :is(.moon,.comet){display:none}
+#scenery .daybreak i {
+  position:absolute;top:15%;right:16%;width:clamp(52px,7vw,132px);aspect-ratio:1;border-radius:50%;
+  background:linear-gradient(#fffadc,#ffd096);box-shadow:0 0 23px #ffda88,0 0 105px 43px #ffb07c99;
+}
+#scenery[data-sky=aksam] .daybreak i {top:43%;right:13%}
+#scenery[data-sky=sabah] .daybreak i {top:34%;left:12%}
+@media(max-width:700px){#scenery .daybreak i{top:11%;right:6%}}
 #scenery .comet {
   height:1.5px; width:clamp(96px,12vw,218px); border-radius:99px;
   background:linear-gradient(90deg,#fffdea,#ffd9c7a6 18%,#efd3ff55 48%,transparent);
@@ -104,3 +121,51 @@ body[data-scene="winter"] #scenery .moon,body[data-scene="winter"] #scenery .fla
   body[data-scene="gate"] #scenery .moon {top:max(65px,10.3%);}
 }
 [hidden] {display:none!important;}
+
+/* Sayfalar ve buket aynı parçayı kullanır. */
+.sound-dock {
+  position:relative;z-index:8;display:inline-flex;align-items:center;
+  height:43px;border:1px solid #ffe9f23b;border-radius:40px;
+  background:#432b5d80;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
+}
+.sound-dock button,.album .sound-dock button {
+  display:grid;place-items:center;width:41px;height:41px;cursor:pointer;border:none;
+  background:none;color:#fff3f5;border-radius:50%;padding:0;position:relative;
+}
+.sound-dock .level-toggle::before {content:'';position:absolute;left:0;height:16px;border-left:1px solid #ffffff38;}
+.sound-dock svg,.winter-nav .sound-dock svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8;}
+.sound-dock .level-toggle svg {width:16px;stroke-width:2.6}
+.song-toggle[aria-pressed="true"] svg:last-child,.song-toggle[aria-pressed="false"] svg:first-child {display:none}
+.sound-dock .song-toggle[aria-pressed="true"] svg {color:#ffbad5}
+.sound-dock button:hover,.album .sound-dock button:hover {background:#e7bce21a}
+.sound-dock .level {
+  position:absolute;top:calc(100% + 9px);right:0;width:194px;
+  border-radius:19px;padding:13px 15px 10px;color:white;background:#321e4afa;
+  box-shadow:0 9px 26px #1b0b295e;border:1px solid #ffe5ef47;
+}
+.level label {display:flex;justify-content:space-between;font-size:13px;font-weight:700;}
+.level input {accent-color:var(--pink);width:100%;margin:0;height:34px;cursor:pointer;display:block;}
+#sarki {display:none}
+.winter-nav:has(.sound-dock),.album .album-bar:has(.sound-dock),.toolbar:has(.sound-dock) {z-index:5;}
+.winter-nav .sound-dock,.album-bar .sound-dock,.toolbar>.sound-dock {margin-left:auto;}
+.winter-nav .winter-clock,.winter-nav #soundBtn,.album-bar #lockBtn,.toolbar>.sound-dock+#soundBtn {margin-left:10px;}
+@media(max-width:760px){
+  .sound-dock {height:39px}
+  .sound-dock button,.album .sound-dock button {width:36px;height:38px}
+  .winter-nav .winter-clock,.winter-nav #soundBtn,.album-bar #lockBtn,.toolbar>.sound-dock+#soundBtn{margin-left:6px}
+  .sound-dock .level {right:-22px;}
+  .album-bar .sound-dock:last-child .level {right:0;}
+  .album .album-bar {position:relative}
+  .winter-nav .sound-dock .level,.toolbar>.sound-dock .level{right:-60px}
+  [data-scene=pulse] .toolbar>.sound-dock {padding:0;gap:0}
+  [data-scene=pulse] .toolbar>#soundBtn,.winter-nav #soundBtn {font-size:0;gap:0;padding-inline:12px}
+  [data-scene=pulse] .toolbar>#soundBtn .icon {height:18px;width:18px}
+}
+@media(max-width:380px){
+  .winter-nav .winter-clock svg,.album-bar #lockBtn svg{display:none;}
+  .album .album-bar .pill {padding-inline:10px}
+  .winter-nav .winter-clock {letter-spacing:0}
+  .winter-nav .winter-back,.album .album-bar .back{gap:4px;font-size:13px}
+  .winter-nav .sound-dock .level,.toolbar>.sound-dock .level {right:-38px}
+}
+

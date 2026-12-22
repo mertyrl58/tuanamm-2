@@ -1,4 +1,4 @@
-(() => {
+Bahcem.ritim = function(scope) {
     const heartZone = document.getElementById("heartZone");
     const heartCore = document.getElementById("heartCore");
     const bpmValue = document.getElementById("bpmValue");
@@ -11,6 +11,7 @@
     let isHolding = false;
     let soundOn = false;
     let audioCtx = null;
+    scope.cleanup(()=>audioCtx?.close().catch(()=>{}));
 
     const REST_BPM = 72;
     const PEAK_BPM = 122;
@@ -62,6 +63,7 @@
 
     soundBtn.addEventListener("click", () => {
       soundOn = !soundOn;
+        soundBtn.setAttribute("aria-label", soundOn ? "Kalp sesini kapat":"Kalp sesini aç");
       if (soundOn) {
         ensureAudio();
         soundBtn.querySelector("span").textContent = "Kalp sesi açık"; soundBtn.setAttribute("aria-pressed","true");
@@ -76,7 +78,7 @@
     function pulseHeart(scale, emitRipple) {
       if (bahce.still) return;
       heartCore.style.transform = `scale(${scale})`;
-      setTimeout(() => {
+      scope.timeout(() => {
         heartCore.style.transform = isHolding ? "scale(1.04)" : "scale(1)";
       }, 130);
 
@@ -84,7 +86,7 @@
         const r = document.createElement("div");
         r.className = "ripple";
         heartZone.appendChild(r);
-        setTimeout(() => r.remove(), 1100);
+        scope.timeout(() => r.remove(), 1100);
         if (isHolding && bpm >= 110) {
           const rect=heartZone.getBoundingClientRect();
           bahce.burst(rect.left+rect.width/2, rect.top+rect.height/2,8);
@@ -111,7 +113,7 @@
         currentStage = idx;
         statusText.textContent = stages[idx].status;
         quoteEl.style.opacity = "0";
-        setTimeout(() => {
+        scope.timeout(() => {
           quoteEl.textContent = stages[idx].quote;
           quoteEl.style.opacity = "1";
         }, 180);
@@ -136,8 +138,8 @@
     }
 
     heartZone.addEventListener("pointerdown", startHold);
-    window.addEventListener("pointerup", endHold);
-    window.addEventListener("pointercancel", endHold);
+    scope.on(window,"pointerup", endHold);
+    scope.on(window,"pointercancel", endHold);
     heartZone.addEventListener("contextmenu", (e) => e.preventDefault());
 
     // Klavye erişilebilirliği (Space / Enter)
@@ -146,9 +148,9 @@
     });
     heartZone.addEventListener("keyup", endHold);
     heartZone.addEventListener("blur", endHold);
-    window.addEventListener("blur", endHold);
-    window.addEventListener("pagehide", endHold);
-    document.addEventListener("visibilitychange", () => { if (document.hidden) endHold(); });
+    scope.on(window,"blur", endHold);
+    scope.on(window,"pagehide", endHold);
+    scope.on(document,"visibilitychange", () => { if (document.hidden) endHold(); });
 
     // ========= CANLI EKG CANVAS =========
     const ecgCanvas = document.getElementById("ecgCanvas");
@@ -293,16 +295,15 @@
 
       if(!bahce.still) drawEcg();
       
-      requestAnimationFrame(tick);
+      scope.animate(tick);
     }
 
-    window.addEventListener("resize", () => {
+    scope.on(window,"resize", () => {
       resizeEcg();
       
     });
 
     resizeEcg();
     
-    requestAnimationFrame(tick);
-})();
-
+    scope.animate(tick);
+};

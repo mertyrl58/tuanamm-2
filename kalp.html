@@ -9,15 +9,34 @@
   <link rel="icon" href="bahce/kalp.svg">
   <link rel="preload" as="image" href="bahce/gol.webp">
   <link rel="stylesheet" href="bahce.css">
-  <link rel="stylesheet" href="sevgi.css">
+  <link rel="stylesheet" href="sevgi.css" data-screens="index.html 1.html ana.html kalp.html" media="all">
+  <link rel="stylesheet" href="buket.css" data-screens="ana.html" media="not all">
+  <link rel="stylesheet" href="oda.css" data-screens="ana.html" media="not all">
+  <link rel="stylesheet" href="pencere.css" data-screens="ana.html" media="not all">
+  <link rel="stylesheet" href="mektuplar.css" data-screens="ana.html" media="not all">
+  <link rel="stylesheet" href="hatira.css" data-screens="ana.html" media="not all">
+  <link rel="stylesheet" href="album.css" data-screens="3.html" media="not all">
+  <link rel="stylesheet" href="kis.css" data-screens="kar.html kar2.html" media="not all">
+  <script defer src="muzik.js"></script>
+  <script defer src="gecis.js"></script>
   <script defer src="bahce.js"></script>
   <script defer src="giris.js"></script>
+  <script defer src="biz.js"></script>
+  <script defer src="buket.js"></script>
+  <script defer src="sahne.js"></script>
+  <script defer src="oda.js"></script>
+  <script defer src="pencere.js"></script>
+  <script defer src="mektuplar.js"></script>
+  <script defer src="hatira.js"></script>
+  <script defer src="album.js"></script>
   <script defer src="ritim.js"></script>
+  <script defer src="kis.js"></script>
 </head>
 <body data-scene="pulse">
   <header class="toolbar">
     <a href="ana.html" class="small-btn back"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 12h16m-7-7 7 7-7 7"/></svg> Bahçeye dön</a>
-    <button id="soundBtn" class="tool" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M9 18V6l12-3v12M9 10l12-3"/><ellipse cx="5.7" cy="18" rx="3.3" ry="2.8"/><ellipse cx="17.7" cy="15" rx="3.3" ry="2.8"/></svg><span>Kalp sesi kapalı</span></button>
+    <div class="sound-dock"></div>
+    <button id="soundBtn" aria-label="Kalp sesini aç" class="tool" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M9 18V6l12-3v12M9 10l12-3"/><ellipse cx="5.7" cy="18" rx="3.3" ry="2.8"/><ellipse cx="17.7" cy="15" rx="3.3" ry="2.8"/></svg><span>Kalp sesi kapalı</span></button>
   </header>
   <main class="pulse">
     <h1>Her atışta sen</h1>
@@ -61,3 +80,4 @@
   </main>
 </body>
 </html>
+

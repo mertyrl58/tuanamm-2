@@ -1,4 +1,4 @@
-(() => {
+Bahcem.giris = function(scope) {
   const { read, write, burst } = window.bahce;
   const id = name => document.getElementById(name);
   const gate = document.body.dataset.scene === 'gate';
@@ -6,23 +6,27 @@
   const signedIn = () => read('tuana_auth') === '1' && read('tuana_user') === 'tuana';
   function checkSession() {
     const target = read('tuana_target');
-    if (gate && signedIn() && targets.includes(target)) location.replace(target);
-    if (!gate && !signedIn()) location.replace('index.html');
+    if (gate && signedIn() && targets.includes(target)) scope.navigate(target,true);
+    if (!gate && !signedIn()) scope.navigate('index.html',true);
   }
   checkSession();
-  window.addEventListener('pageshow', event => {
+  scope.on(window,'pageshow', event => {
     if (event.persisted) checkSession();
   });
-  window.addEventListener('storage', event => {
+  scope.on(window,'storage', event => {
     if(event.key==='tuana_auth' && event.newValue===null && !gate) checkSession();
   });
   id('logout')?.addEventListener('click', () => {
     ['tuana_auth','tuana_user','tuana_target'].forEach(key=>write(key,null));
-    location.replace('index.html');
+    scope.navigate('index.html',true);
   });
   const note = id('secretModal');
   if (note) {
-    id('secretBtn').onclick=()=>note.showModal();
+    id('secretBtn').onclick=()=>{
+      note.showModal();
+      const rect=note.querySelector('img').getBoundingClientRect();
+      burst(rect.left+rect.width/2,rect.bottom,12);
+    };
     id('closeModal').onclick=()=>note.close();
     note.addEventListener('click',e=>{
       const rect=note.getBoundingClientRect();
@@ -65,8 +69,6 @@
     const rect=submit.getBoundingClientRect();
     burst(rect.x+rect.width/2,rect.y+rect.height/2,26);
     document.body.classList.add('entering');
-    setTimeout(()=>location.replace(target), bahce.still?0:700);
+    scope.timeout(()=>scope.navigate(target,true), bahce.still?0:700);
   };
-})();
-
-
+};

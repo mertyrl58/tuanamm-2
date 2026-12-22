@@ -9,16 +9,34 @@
   <link rel="icon" href="bahce/kalp.svg">
   <link rel="preload" as="image" href="bahce/gol.webp">
   <link rel="stylesheet" href="bahce.css">
-  <link rel="stylesheet" href="sevgi.css">
+  <link rel="stylesheet" href="sevgi.css" data-screens="index.html 1.html ana.html kalp.html" media="all">
+  <link rel="stylesheet" href="buket.css" data-screens="ana.html" media="not all">
+  <link rel="stylesheet" href="oda.css" data-screens="ana.html" media="not all">
+  <link rel="stylesheet" href="pencere.css" data-screens="ana.html" media="not all">
+  <link rel="stylesheet" href="mektuplar.css" data-screens="ana.html" media="not all">
+  <link rel="stylesheet" href="hatira.css" data-screens="ana.html" media="not all">
+  <link rel="stylesheet" href="album.css" data-screens="3.html" media="not all">
+  <link rel="stylesheet" href="kis.css" data-screens="kar.html kar2.html" media="not all">
+  <script defer src="muzik.js"></script>
+  <script defer src="gecis.js"></script>
   <script defer src="bahce.js"></script>
   <script defer src="giris.js"></script>
-  
+  <script defer src="biz.js"></script>
+  <script defer src="buket.js"></script>
+  <script defer src="sahne.js"></script>
+  <script defer src="oda.js"></script>
+  <script defer src="pencere.js"></script>
+  <script defer src="mektuplar.js"></script>
+  <script defer src="hatira.js"></script>
+  <script defer src="album.js"></script>
+  <script defer src="ritim.js"></script>
+  <script defer src="kis.js"></script>
 </head>
 <body data-scene="aside">
   <header class="toolbar">
     <div class="monogram" aria-label="Mert ve Tuana"><span>M</span><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 21C9 18 2 14 2 8a5.4 5.4 0 0110-2 5.4 5.4 0 0110 2c0 6-7 10-10 13Z"/></svg><span>T</span></div>
     <div class="tools">
-      <button id="music" class="tool" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M9 18V6l12-3v12M9 10l12-3"/><ellipse cx="5.7" cy="18" rx="3.3" ry="2.8"/><ellipse cx="17.7" cy="15" rx="3.3" ry="2.8"/></svg><i></i><span>Müziği aç</span></button>
+      <div class="sound-dock"></div>
       <button id="motion" class="tool small" type="button" aria-label="Animasyonları duraklat" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M10 4Q10.3 13 18 13Q10.3 13 10 22Q9.7 13 2 13Q9.7 13 10 4ZM19 2v6m-3-3h6M4 3v4M2 5h4"/></svg></button>
       <button id="logout" class="tool small" aria-label="Çıkış yap" title="Çıkış yap"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M10 3H5q-2 0-2 2v14q0 2 2 2h5m-1-9h12m-5-5 5 5-5 5"/></svg></button>
     </div>

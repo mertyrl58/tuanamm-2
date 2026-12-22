@@ -1,0 +1,115 @@
+/* Buket de mektup gibi ana sayfanın içinde. */
+.portals {grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.portal {font-size:14px}
+.home .paper {margin-inline:auto}
+#openBouquet {background:linear-gradient(155deg,#c5668ba6,#633358bd);border-color:#ffcbdd96}
+body.flowers {height:100dvh;min-height:0;overflow:hidden}
+body.flowers .toolbar {position:absolute;inset:0 0 auto;pointer-events:none}
+body.flowers .tools {pointer-events:auto}
+body.flowers .monogram {visibility:hidden}
+body.flowers #scenery .lilies {opacity:.45;width:min(27vw,49svh)}
+body.flowers #scenery .mist {background:radial-gradient(ellipse at 50% 50%,#210d344d,#140c25a3)}
+#bouquet {
+  position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  height:100%;width:100%;overflow:hidden;text-align:center;
+}
+#backGarden {position:absolute;z-index:1;left:clamp(26px,4.6vw,100px);top:max(clamp(18px,3.8vh,44px),env(safe-area-inset-top))}
+.b-heading {pointer-events:none;z-index:1;padding:clamp(22px,3.7vh,40px) 0 0;}
+.b-heading h1 {margin:0;font:400 clamp(43px,7.5svh,76px)/1.12 var(--script);text-shadow:0 0 23px #ffabce77;}
+.b-heading p {margin:2px 0 0;font:600 clamp(18px,2.5svh,24px) var(--serif);color:#ffdfeb;}
+#vase {position:relative;min-height:0;touch-action:none;user-select:none;cursor:grab;isolation:isolate;-webkit-touch-callout:none}
+#vase:active {cursor:grabbing}
+#vase:focus-visible {outline:none}
+#vase:focus-visible::before {content:"";position:absolute;inset:8px;border:1px dashed #ffdaec70;border-radius:30px}
+#vase canvas {display:block;position:absolute;inset:0;width:100%;height:100%}
+#gardenGlow {position:absolute;left:50%;top:37%;transform:translate(-50%,-50%);width:min(94vw,75svh);aspect-ratio:1;background:radial-gradient(closest-side,#ffd2a770,#f992bd31 60%,transparent);opacity:0;transition:opacity 2s;}
+#bouquetStatus {position:absolute;top:48%;left:12%;right:12%;color:#fff1d1;font-size:14px}
+.b-bottom {pointer-events:none;z-index:1;padding:0 0 max(16px,2.7dvh,env(safe-area-inset-bottom));}
+.b-controls {display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:4px;border:1px solid #ffe8f353;border-radius:34px;background:#30173ea6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);pointer-events:auto}
+.b-controls button {padding:0;width:44px;height:44px;display:grid;place-content:center;border:0;border-radius:50%;background:none;color:#ffedf4}
+.b-controls button:hover {background:#ffbdd92b}
+.b-controls button:disabled {opacity:.38}
+.b-controls #growAgain {color:#ffc4d4;}
+.b-bottom p {margin:8px 0 0;font-size:13px;color:#ffe7f2d4;text-shadow:0 1px 4px #000}
+.touch-help {display:none}
+@media(pointer:coarse){.touch-help {display:inline} .wheel-help{display:none}}
+@media(max-width:960px){
+  #backGarden {top:max(20px,env(safe-area-inset-top));left:18px;height:39px;font-size:13px;padding:0 13px;gap:5px}
+  body.flowers .toolbar {padding:max(20px,env(safe-area-inset-top)) 18px 0}
+  .b-heading{padding-top:calc(max(20px,env(safe-area-inset-top)) + 62px)}
+  .b-heading h1{font-size:clamp(40px,12vw,60px)}
+  .b-heading p{font-size:19px}
+}
+@media(max-width:700px){
+  .portals {grid-template-columns:1fr 1fr}
+  #openBouquet {grid-column:1 / -1;grid-row:1;flex-direction:row;gap:15px;padding:6px;min-height:64px;font:600 24px var(--serif)}
+  #openBouquet svg {width:62px}
+  #openBouquet::after {content:'→';font:22px var(--sans)}
+  .b-bottom {padding-bottom:max(18px,env(safe-area-inset-bottom))}
+  .b-bottom p{font-size:12px;}
+}
+@media(max-width:359px){
+  body.flowers .toolbar{padding-inline:8px}
+  #backGarden{left:8px;padding-inline:9px}
+}
+@media(max-height:700px) and (max-width:960px) {
+  .b-heading {padding-top:65px}
+  .b-heading h1{font-size:37px}
+  .b-heading p{font-size:17px}
+  .b-bottom p{margin-top:4px}
+  .b-bottom{padding-bottom:10px}
+}
+@media(max-height:530px) and (orientation:landscape) {
+  .b-heading {display:none}
+  #bouquet {grid-template-rows:1fr}
+  .b-bottom {position:absolute;left:10px;bottom:10px;padding:0}
+  .b-controls {flex-direction:column;gap:0}
+  .b-controls button {width:39px;height:39px}
+  .b-bottom p {display:none}
+}
+
+/* Kedilerin yeri, kontrol alanlarının ve çiçeklerin dışında kalır. */
+.pals {display:flex;gap:4px;align-items:flex-end;justify-content:center;position:absolute;right:2.7%;bottom:2.6%;z-index:2;pointer-events:none;}
+.pals .kitty,.tabby {position:static;pointer-events:auto;line-height:0;margin:0;}
+.tabby {border:0;padding:0;background:none;width:clamp(80px,8vw,136px);animation:roam 14s ease-in-out infinite}
+.tabby:hover,.tabby:focus-visible {animation-play-state:paused}
+.tabby img {width:100%;height:auto;filter:drop-shadow(0 5px 7px #15072266)}
+.tabby::before {content:'♥';font:18px Georgia;color:#ffb6d1;display:block;text-align:right;opacity:.82;transform:rotate(-16deg)}
+@keyframes roam {
+  0%,100%,78% {transform:translate(12%,0) rotate(5deg)}
+  17% {transform:translate(-14%,-13%) rotate(-4deg)}
+  38% {transform:translate(-32%,-2%) rotate(-5deg)}
+  54% {transform:translate(-28%,-28%) rotate(4deg)}
+  70% {transform:translate(0,-6%) rotate(-5deg)}
+}
+@media(min-width:961px) and (max-width:1150px){
+  .pals .kitty{width:84px}
+  .tabby{width:67px}
+  .pals {right:1%}
+}
+@media(max-width:960px){
+  [data-scene=home]:not(.flowers) .pals {position:static;padding:0 0 20px;margin-top:-8px}
+  [data-scene=home]:not(.flowers) .pals .kitty{width:86px}
+  [data-scene=home]:not(.flowers) .tabby {width:74px}
+  .flowers .pals {right:1.4%;bottom:15px;}
+  .flowers .pals .kitty{width:78px}
+  .flowers .tabby{width:60px}
+}
+@media(max-width:760px){
+  .flowers .pals {inset:auto 0 max(12px,env(safe-area-inset-bottom));width:100%;justify-content:space-between;padding:0 2%;}
+  .flowers .pals .kitty{width:min(14vw,74px)}
+  .flowers .tabby {width:min(13vw,65px);animation-name:hop}
+  .flowers .b-controls button {width:clamp(35px,10.5vw,44px);height:42px}
+  .flowers .b-bottom {padding-bottom:max(13px,env(safe-area-inset-bottom))}
+  .b-bottom p{font-size:11px}
+  @keyframes hop{0%,78%,100%{transform:rotate(4deg)}40%{transform:translate(8%,-42%) rotate(-7deg)}}
+}
+@media(max-width:350px){
+  .flowers .b-bottom p {font-size:10px}
+  .flowers .b-controls {gap:1px}
+}
+@media(max-height:530px) and (orientation:landscape) {
+  .flowers .pals {left:auto;right:0;width:auto;padding:0 8px}
+  .flowers .pals .kitty {width:58px}
+  .flowers .tabby {width:48px}
+}

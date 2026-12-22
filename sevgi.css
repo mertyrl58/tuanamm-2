@@ -19,15 +19,6 @@
 .tool.small .icon {width:21px;height:21px;}
 #motion .icon {stroke-width:1.45;color:#ffe6b5;}
 #motion[aria-pressed=false] .icon {color:#d6c8e7;opacity:.55;}
-#music .icon {stroke:var(--pink);stroke-width:2;}
-#music i {display:none;}
-#music[aria-pressed=true] i {
-  display:block;background:var(--pink);width:3px;height:17px;margin:0 7px;
-  box-shadow:6px -2px 0 -0.35px var(--pink), -6px 2px 0 -0.35px var(--pink);
-  animation:playing 650ms ease-in-out infinite alternate;
-}
-#music[aria-pressed=true] .icon {display:none;}
-@keyframes playing {from{transform:scaleY(.46)} to {transform:scaleY(1)}}
 @media(hover:hover){
   .tool:hover,.small-btn:hover {background:#a980ad45;border-color:#ffeaf37d;transform:translateY(-2px);}
   .pink-btn:hover {transform:translateY(-2px);filter:brightness(1.06);}
@@ -337,5 +328,3 @@ html[data-still] body *,html[data-still] body *::after,html[data-still] body *::
 @media(max-width:760px){
   body[data-scene=home] #scenery .moon {right:6%;top:70px;width:min(14vw,63px);}
 }
-
-
